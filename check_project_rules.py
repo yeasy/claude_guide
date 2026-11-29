@@ -197,7 +197,7 @@ SONNET_46_ALLOWLIST: dict[tuple[str, int], str] = {
     ),
     **_sonnet_46_entries(
         "13_advanced/13.2_infinite_chats.md",
-        (956,),
+        (962,),
         "Legacy model retained only as a context-window compatibility baseline.",
     ),
     **_sonnet_46_entries(
