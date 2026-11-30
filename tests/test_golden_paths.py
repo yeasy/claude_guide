@@ -7,6 +7,8 @@ import sys
 import unittest
 from importlib.metadata import version
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
 from anthropic.types import (
     Message,
@@ -47,6 +49,42 @@ def api_message(*, content, stop_reason: str) -> Message:
 
 
 class GoldenPathTests(unittest.TestCase):
+    def test_langgraph_revisions_use_feedback_and_stop(self):
+        chapter = (ROOT / "08_agent/8.5_collaboration.md").read_text(encoding="utf-8")
+        section = chapter.split("#### LangGraph\n", 1)[1]
+        nodes = section.split("```python\n", 1)[1].split("\n```", 1)[0]
+        llm = Mock()
+        fake_sdk = SimpleNamespace(ChatAnthropic=Mock(return_value=llm))
+        namespace = {}
+        with patch.dict(sys.modules, {"langchain_anthropic": fake_sdk}):
+            exec(nodes, namespace)
+
+        state = {"task": "sort"}
+        reviewer = llm.with_structured_output.return_value
+        verdict = namespace["Review"]
+        llm.with_structured_output.assert_called_once_with(verdict, method="json_schema")
+        reviewer.invoke.return_value = verdict(approved=False, feedback="Not LGTM: handle empty input")
+        llm.invoke.return_value.text = "first draft"
+        state.update(namespace["coder_agent"](state))
+        state.update(namespace["reviewer_agent"](state))
+        self.assertEqual(namespace["after_review"](state), "revise")
+
+        state.update(namespace["coder_agent"](state))
+        prompt = llm.invoke.call_args.args[0]
+        self.assertIn("first draft", prompt)
+        self.assertIn("Not LGTM: handle empty input", prompt)
+        state.update(namespace["reviewer_agent"](state))
+        state.update(namespace["coder_agent"](state))
+        state.update(namespace["reviewer_agent"](state))
+        self.assertFalse(state["review"].approved)
+        self.assertEqual(namespace["after_review"](state), "end")
+
+        reviewer.invoke.return_value = verdict(approved=True, feedback="All cases pass")
+        fresh = {"task": "sort"}
+        fresh.update(namespace["coder_agent"](fresh))
+        fresh.update(namespace["reviewer_agent"](fresh))
+        self.assertEqual(namespace["after_review"](fresh), "end")
+
     def test_messages_request_schema_and_refusal_handling(self):
         module = load("messages_api")
         calls = []
