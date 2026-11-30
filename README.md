@@ -19,7 +19,7 @@
 ## 从哪里开始
 
 - **日常使用** · 先在 [claude.ai](https://claude.ai) 试一次对话，再用[提示词基础](https://yeasy.gitbook.io/claude_guide/di-yi-bu-fen-ji-chu-pian/02_prompt/2.1_basics)和 [XML 标签示例](https://yeasy.gitbook.io/claude_guide/di-yi-bu-fen-ji-chu-pian/02_prompt/2.2_xml)改写同一个任务，对比两次回答。
-- **接入 Claude API** · 先用 [API 参考手册](https://yeasy.gitbook.io/claude_guide/fu-lu/12_appendix/12.1_api_ref)发出第一条消息，再读[工具调用与结果反馈](https://yeasy.gitbook.io/claude_guide/di-er-bu-fen-gong-ju-pian/03_tools/3.3_results)，了解应用如何执行工具并把结果交回模型。
+- **接入 Claude API** · 先用 [API 参考手册](https://yeasy.gitbook.io/claude_guide/fu-lu/12_appendix/12.1_api_ref)发出第一条消息，再读[工具调用与结果反馈](https://yeasy.gitbook.io/claude_guide/di-er-bu-fen-gong-ju-pian/03_tools/3.3_results)，了解应用如何执行工具并把结果交回模型。跟做时使用[示例锁定的 SDK 版本](https://github.com/yeasy/claude_guide/blob/main/examples/requirements.txt)，并核对[最小示例](https://github.com/yeasy/claude_guide/blob/main/examples/messages_api.py)选用的模型是否对当前账户开放。
 - **用 Claude Code 开发** · 从 [Claude Code CLI 入门](https://yeasy.gitbook.io/claude_guide/di-san-bu-fen-jin-jie-pian/07_coding/7.2_cli)开始，在熟悉的项目中练习读代码、审阅改动和设置权限。需要程序化集成时，继续读 [Agent SDK 集成](https://yeasy.gitbook.io/claude_guide/di-san-bu-fen-jin-jie-pian/07_coding/7.3_sdk)。
 
 <details>
