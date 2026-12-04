@@ -79,8 +79,8 @@ class VolatileFactsTests(unittest.TestCase):
             "Legacy models",
             "Fable 5 已于 2026-07-01 恢复全球访问",
             "Mythos 5 非普遍可用",
-            "Project Glasswing 获批客户",
-            "无自助注册",
+            "Cyber Verification Program",
+            "需申请",
             "$2 / $10",
             "adaptive thinking 默认开启",
             "`stop_reason: \"refusal\"`",
@@ -107,12 +107,12 @@ class VolatileFactsTests(unittest.TestCase):
         for relative in current_snapshots:
             with self.subTest(path=relative):
                 text = (ROOT / relative).read_text(encoding="utf-8")
-                for marker in ("非普遍可用", "Project Glasswing", "获批客户"):
+                for marker in ("非普遍可用", "Anthropic 验证项目"):
                     self.assertIn(marker, text, relative)
                 self.assertNotIn("部分美国机构", text, relative)
 
         ledger = LEDGER.read_text(encoding="utf-8")
-        self.assertIn("无自助注册", ledger)
+        self.assertIn("需申请", ledger)
 
     def test_historical_timeline_retains_july_1_us_organization_event(self):
         historical_snapshots = {

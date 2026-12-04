@@ -102,7 +102,7 @@ Context Engineering（上下文工程）正在取代 Prompt Engineering，成为
 - **4.6**：性能升级版本，推理能力显著提升，1M 上下文的可用性和计费按官方文档核验
 - **4.7**：上一代旗舰，在软件工程和复杂推理上表现优异
 - **4.8**：发布时的 Opus 档旗舰（2026-05-28），在 4.7 基础上改进长跨度 Agentic 编码、effort 校准与工具触发；2026-07-24 起由 Opus 5 接替，已转入官方 Legacy models
-- **5**：**Claude Fable 5**（$10/$50、1M 上下文、128K 输出、Adaptive Thinking 常开）在 6 月暂停后已于 2026-07-01 恢复全球访问；**Claude Mythos 5** 非普遍可用，仅向 Project Glasswing 获批客户有限开放，采用邀请制且无自助注册；**Claude Sonnet 5** 已发布（见 13.1 的迁移清单）
+- **5**：**Claude Fable 5**（$10/$50、1M 上下文、128K 输出、Adaptive Thinking 常开）在 6 月暂停后已于 2026-07-01 恢复全球访问；**Claude Mythos 5** 非普遍可用，仅向通过 Anthropic 验证项目（如 Cyber Verification Program）的组织开放，需申请；**Claude Sonnet 5** 已发布（见 13.1 的迁移清单）
 - **5.x**：官方模型总览当前列出 **Fable 5.2、Opus 5.5、Sonnet 5.5 与 Haiku 5.5**，其中 Opus 5.5（2026-09-22）接替 Opus 5 成为官方推荐起点；Fable 5.1、Fable 5、Opus 5 与 Sonnet 5 已转入 Legacy models（见 13.1 与附录 G）
 
 ### 上下文窗口的演进
