@@ -2,7 +2,7 @@
 
 从日常对话和提示词入手，掌握 Claude API、Claude Code 与智能体应用开发。
 
-**[在 GitBook 阅读第一章 · 认识 Claude](https://yeasy.gitbook.io/claude_guide/di-yi-bu-fen-ji-chu-pian/01_intro)**
+**[在线阅读](https://baohua.ai/books/claude_guide/)** · [GitBook 阅读](https://yeasy.gitbook.io/claude_guide/di-yi-bu-fen-ji-chu-pian/01_intro)
 
 [全书目录（GitHub）](https://github.com/yeasy/claude_guide/blob/main/SUMMARY.md) · [正式 PDF（发布页）](https://github.com/yeasy/claude_guide/releases/latest)
 
