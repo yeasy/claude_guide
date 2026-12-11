@@ -15,6 +15,7 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 EXPECTED = ("ci.yaml", "preview-pdf.yml", "auto-release.yml", "dependabot-automerge.yml")
 PUBLICATION_WORKFLOWS = ("ci.yaml", "preview-pdf.yml", "auto-release.yml")
 FULL_SHA = re.compile(r"^[^@\s]+@[0-9a-f]{40}$")
+DEPENDENCY_AUTOMERGE_ACTION = "yeasy/AgentGo/.github/actions/dependency-automerge"
 REPOSITORY = "owner/repo"
 SHA = "a" * 40
 STEPS = (
@@ -101,8 +102,16 @@ class WorkflowSafetyTests(unittest.TestCase):
             lines = self.text(name).splitlines()
             for number, line in enumerate(lines, 1):
                 match = re.search(r"\buses:\s*([^\s#]+)(?:\s+#\s*(\S+))?", line)
-                if match and (not FULL_SHA.fullmatch(match.group(1)) or not (match.group(2) or "").startswith("v")):
-                    failures.append(f"{name}:{number}:{line.strip()}")
+                if match:
+                    action, version = match.groups()
+                    untagged_automerge = (
+                        name == "dependabot-automerge.yml"
+                        and action.partition("@")[0] == DEPENDENCY_AUTOMERGE_ACTION
+                    )
+                    if not FULL_SHA.fullmatch(action) or not (
+                        untagged_automerge or (version or "").startswith("v")
+                    ):
+                        failures.append(f"{name}:{number}:{line.strip()}")
                 if "uses: actions/checkout@" in line:
                     self.assertIn("persist-credentials: false", "\n".join(lines[number - 1 : number + 8]))
         self.assertEqual(failures, [])
