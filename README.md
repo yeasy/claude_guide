@@ -97,8 +97,8 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 安装 [mdPress](https://github.com/yeasy/mdpress) 后，在仓库根目录启动本地预览，再打开 `http://localhost:9000`。
 
 ```bash
-brew tap yeasy/tap && brew install mdpress
-mdpress serve
+brew install --cask yeasy/tap/mdpress-cli
+mdpress-cli serve
 ```
 
 [默认分支 PDF 预览版](https://github.com/yeasy/claude_guide/releases/download/preview-pdf/claude_guide.pdf)随主线更新，正式版本以发布页为准。
