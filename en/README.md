@@ -4,7 +4,7 @@ A practical guide to prompting Claude, working with the API and Claude Code, and
 
 **[Read online](https://baohua.ai/books/claude_guide/en/)** · [Chinese edition](https://baohua.ai/books/claude_guide/) · [GitBook (Chinese)](https://yeasy.gitbook.io/claude_guide/di-yi-bu-fen-ji-chu-pian/01_intro)
 
-[Contents on GitHub](https://github.com/yeasy/claude_guide/blob/main/en/SUMMARY.md) · [PDF releases (Chinese)](https://github.com/yeasy/claude_guide/releases/latest)
+[Contents on GitHub](https://github.com/yeasy/claude_guide/blob/main/en/SUMMARY.md) · [Download PDF](https://github.com/yeasy/claude_guide/releases/download/preview-pdf/claude_guide-en.pdf)
 
 <img src="cover.png" width="210" alt="Claude Technical Guide cover">
 
@@ -101,7 +101,7 @@ brew install --cask yeasy/tap/mdpress-cli
 mdpress-cli serve
 ```
 
-The [preview PDF for the default branch](https://github.com/yeasy/claude_guide/releases/download/preview-pdf/claude_guide.pdf) updates as changes land on the main branch. See the Releases page for official editions.
+The [preview PDF for the default branch](https://github.com/yeasy/claude_guide/releases/download/preview-pdf/claude_guide-en.pdf) updates as changes land on the main branch. See the Releases page for official editions.
 
 </details>
 
