@@ -38,7 +38,7 @@ post_ref = ["api", "--silent", "--method", "POST", f"repos/{repo}/git/refs", "--
 view = ["release", "view", "preview-pdf"]
 edit = ["release", "edit", "preview-pdf", "--title", "Latest Preview Publications", "--notes-file", "dist/release-notes.md", "--prerelease"]
 create = ["release", "create", "preview-pdf", "--title", "Latest Preview Publications", "--notes-file", "dist/release-notes.md", "--prerelease", "--latest=false", "--verify-tag"]
-upload = ["release", "upload", "preview-pdf", "dist/claude_guide.pdf", "dist/claude_guide.html", "dist/SHA256SUMS", "--clobber"]
+upload = ["release", "upload", "preview-pdf", "dist/claude_guide.pdf", "dist/claude_guide-en.pdf", "dist/claude_guide.html", "dist/SHA256SUMS", "--clobber"]
 if os.environ.get("GH_REPO") != repo:
     raise SystemExit(2)
 if args == get_ref:
@@ -200,7 +200,7 @@ class WorkflowSafetyTests(unittest.TestCase):
         self.assertEqual(success.returncode, 0, success.stderr)
         self.assertEqual([command[:3] for command in commands[:2]], [["api", "--include", "--method"], ["api", "--silent", "--method"]])
         self.assertEqual(commands[1][-4:], ["--raw-field", f"sha={SHA}", "--field", "force=true"])
-        self.assertEqual(commands[-1][-4:], ["dist/claude_guide.pdf", "dist/claude_guide.html", "dist/SHA256SUMS", "--clobber"])
+        self.assertEqual(commands[-1][-5:], ["dist/claude_guide.pdf", "dist/claude_guide-en.pdf", "dist/claude_guide.html", "dist/SHA256SUMS", "--clobber"])
 
     def test_preview_creates_only_for_exact_not_found_and_fails_closed(self):
         created, commands = self.run_preview("ref_404_release_missing")

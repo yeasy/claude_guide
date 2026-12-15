@@ -78,12 +78,23 @@ jobs:
           mkdir -p dist
           title=$(python3 -c 'import json; print(json.load(open("book.json"))["title"])')
           mdpress build --format pdf --output dist/claude_guide.pdf
+          mdpress build en --format pdf --output dist/claude_guide-en.pdf
           python3 tools/render_mermaid.py --book-dir . --svg-out "$RUNNER_TEMP/mermaid-svg" --strict
           python3 tools/build_html_reader.py --book-dir . --title "$title" --svg-dir "$RUNNER_TEMP/mermaid-svg" --out dist/claude_guide.html
       - name: Verify preview publications
         run: |
           title=$(python3 -c 'import json; print(json.load(open("book.json"))["title"])')
           python3 tools/verify_artifacts.py --title "$title" --pdf dist/claude_guide.pdf --html dist/claude_guide.html --source-root . --checksums dist/SHA256SUMS
+          test -s dist/claude_guide-en.pdf
+          en_title=$(sed -n 's/^# //p' en/README.md | sed -n '1p')
+          pdf_title=$(pdfinfo dist/claude_guide-en.pdf | sed -n 's/^Title:[[:space:]]*//p')
+          if [ -z "$en_title" ] || [ "$pdf_title" != "$en_title" ]; then
+            echo "::error::English PDF title does not match en/README.md"
+            exit 1
+          fi
+          pdftotext -f 2 -l 20 dist/claude_guide-en.pdf "$RUNNER_TEMP/english.txt"
+          grep -Fq 'Chapter 1' "$RUNNER_TEMP/english.txt"
+          (cd dist && sha256sum claude_guide-en.pdf >> SHA256SUMS)
           (cd dist && sha256sum -c SHA256SUMS)
       - name: Upload verified preview bundle
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -162,4 +173,4 @@ jobs:
           fi
       - name: Replace preview assets
         run: |
-          gh release upload preview-pdf dist/claude_guide.pdf dist/claude_guide.html dist/SHA256SUMS --clobber
+          gh release upload preview-pdf dist/claude_guide.pdf dist/claude_guide-en.pdf dist/claude_guide.html dist/SHA256SUMS --clobber
