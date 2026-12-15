@@ -38,10 +38,14 @@ def _sonnet_46_entries(
     path: str,
     lines: tuple[int, ...],
     reason: str,
+    *,
+    english_lines: tuple[int, ...] = (),
 ) -> dict[tuple[str, int], str]:
     """Expand a reviewed context into explicit file-and-line approvals."""
 
-    return {(path, line): reason for line in lines}
+    entries = {(path, line): reason for line in lines}
+    entries.update({(f"en/{path}", line): reason for line in english_lines})
+    return entries
 
 
 SONNET_46_ALLOWLIST: dict[tuple[str, int], str] = {
@@ -49,161 +53,193 @@ SONNET_46_ALLOWLIST: dict[tuple[str, int], str] = {
         "01_intro/1.2_model_family.md",
         (76,),
         "Sonnet 5.5 unit price stated against the 4.6 baseline it replaces.",
+        english_lines=(76,),
     ),
     **_sonnet_46_entries(
         "01_intro/1.4_model_selection.md",
         (80,),
         "Sonnet 5 unit price stated against the 4.6 baseline it replaces.",
+        english_lines=(80,),
     ),
     **_sonnet_46_entries(
         "12_appendix/12.5_pricing.md",
         (24,),
         "Sonnet 5 unit price stated against the 4.6 baseline it replaces.",
+        english_lines=(24,),
     ),
     **_sonnet_46_entries(
         "13_advanced/summary.md",
         (19,),
         "Sonnet 5 unit price stated against the 4.6 baseline it replaces.",
+        english_lines=(19,),
     ),
     **_sonnet_46_entries(
         "01_intro/1.1_born.md",
         (76,),
         "Historical release timeline entry for the February 2026 launch.",
+        english_lines=(76,),
     ),
     **_sonnet_46_entries(
         "12_appendix/12.8_version_migration.md",
         (25, 54, 58),
         "Historical model-family evolution and the 4.5-to-4.6 comparison.",
+        english_lines=(25, 54, 58),
     ),
     **_sonnet_46_entries(
         "12_appendix/12.8_version_migration.md",
         (33, 50),
         "Sonnet 5 migration target and legacy thinking compatibility reference.",
+        english_lines=(33, 50),
     ),
     **_sonnet_46_entries(
         "10_optimization/10.2_caching.md",
         (536,),
         "Worked example still priced at the Sonnet 4.6 cache-read rate; the line names the Sonnet 5 rate alongside it.",
+        english_lines=(546,),
     ),
     **_sonnet_46_entries(
         "01_intro/1.3_capabilities.md",
         (12,),
         "Explicit migration-period context-window compatibility baseline.",
+        english_lines=(12,),
     ),
     **_sonnet_46_entries(
         "01_intro/1.4_model_selection.md",
         (40, 41, 74, 83, 114, 128),
         "Explicit Sonnet 5 migration, token recount, and rollback guidance.",
+        english_lines=(40, 41, 74, 83, 114, 128),
     ),
     **_sonnet_46_entries(
         "02_prompt/2.1_basics.md",
         (39,),
         "Explicit migration-period context-window compatibility baseline.",
+        english_lines=(39,),
     ),
     **_sonnet_46_entries(
         "02_prompt/2.5_cot.md",
         (112,),
         "Legacy thinking-mode compatibility reference for migration only.",
+        english_lines=(112,),
     ),
     **_sonnet_46_entries(
         "02_prompt/2.6_format.md",
         (10,),
         "Compatibility warning that documents the legacy prefill boundary.",
+        english_lines=(10,),
     ),
     **_sonnet_46_entries(
         "02_prompt/2.7_optimization.md",
         (98,),
         "Regression-testing example for a Sonnet 4.6-to-5 migration.",
+        english_lines=(98,),
     ),
     **_sonnet_46_entries(
         "03_tools/3.5_programmatic.md",
         (27,),
         "Model table marks Sonnet 5 as the target and 4.6 as legacy-only.",
+        english_lines=(27,),
     ),
     **_sonnet_46_entries(
         "05_computer_use/5.2_loop.md",
         (48,),
         "Legacy Computer Use tool-version compatibility baseline.",
+        english_lines=(48,),
     ),
     **_sonnet_46_entries(
         "05_computer_use/5.3_env.md",
         (42,),
         "Legacy Computer Use tool-version compatibility baseline.",
+        english_lines=(42,),
     ),
     **_sonnet_46_entries(
         "08_agent/8.4_extended_thinking.md",
         (14, 39, 54),
         "Legacy thinking syntax retained only for migration compatibility.",
+        english_lines=(14, 39, 54),
     ),
     **_sonnet_46_entries(
         "08_agent/8.4_extended_thinking.md",
         (158,),
         "Official effort-level availability: `max` reaches back to the 4.6 generation while `xhigh` does not.",
+        english_lines=(158,),
     ),
     **_sonnet_46_entries(
         "08_agent/summary.md",
         (9,),
         "Summary explicitly routes new work to Sonnet 5 and legacy work through migration.",
+        english_lines=(9,),
     ),
     **_sonnet_46_entries(
         "10_optimization/10.2_caching.md",
         (246,),
         "Legacy model retained only as a cache-threshold compatibility baseline.",
+        english_lines=(246,),
     ),
     **_sonnet_46_entries(
         "10_optimization/10.3_context_mgmt.md",
         (3,),
         "Legacy model retained only as a context-window compatibility baseline.",
+        english_lines=(3,),
     ),
     **_sonnet_46_entries(
         "12_appendix/12.3_glossary.md",
         (20, 55),
         "Glossary records legacy context-window and prefill compatibility boundaries.",
+        english_lines=(20, 55),
     ),
     **_sonnet_46_entries(
         "12_appendix/12.5_pricing.md",
         (31,),
         "Legacy price row is explicitly limited to migration, regression, and rollback.",
+        english_lines=(31,),
     ),
     **_sonnet_46_entries(
         "12_appendix/12.6_model_comparison.md",
         (34, 54, 68, 70, 89, 109, 140, 153, 163, 172, 197, 211, 434, 632, 639, 660, 816, 822),
         "Historical comparison snapshot; the chapter notice forbids production routing from it.",
+        english_lines=(34, 54, 68, 70, 89, 109, 140, 153, 163, 172, 197, 211, 434, 633, 640, 661, 818, 824),
     ),
     **_sonnet_46_entries(
         "12_appendix/12.6_model_comparison.md",
         (9, 315, 327, 402, 432, 448, 544, 825, 830, 836),
         "Explicit Sonnet 5 migration, token recount, legacy baseline, or rollback guidance.",
+        english_lines=(9, 315, 327, 402, 432, 448, 545, 828, 833, 839),
     ),
     **_sonnet_46_entries(
         "12_appendix/12.7_volatile_facts.md",
         (18,),
         "Volatile-facts ledger records required changes for a 4.6-to-5 migration.",
+        english_lines=(18,),
     ),
     **_sonnet_46_entries(
         "12_appendix/12.7_volatile_facts.md",
         (16,),
         "Ledger lists Sonnet 4.6 among the official Legacy models.",
+        english_lines=(16,),
     ),
     **_sonnet_46_entries(
         "12_appendix/12.7_volatile_facts.md",
         (19,),
         "Ledger lists per-model minimum cacheable prefixes, legacy models included.",
+        english_lines=(19,),
     ),
     **_sonnet_46_entries(
         "13_advanced/13.1_claude5_preview.md",
         (17, 60, 64, 66, 20, 80, 105),
         "Explicit Sonnet 5 migration checklist and legacy compatibility reference.",
+        english_lines=(17, 60, 64, 66, 20, 80, 105),
     ),
     **_sonnet_46_entries(
         "13_advanced/13.2_infinite_chats.md",
         (962,),
         "Legacy model retained only as a context-window compatibility baseline.",
+        english_lines=(962,),
     ),
     **_sonnet_46_entries(
         "13_advanced/summary.md",
         (11, 22, 167, 175),
         "Summary explicitly limits 4.6 to migration, compatibility, and rollback.",
+        english_lines=(11, 22, 167, 175),
     ),
 }
 
