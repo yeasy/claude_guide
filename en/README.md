@@ -6,7 +6,7 @@ A practical guide to prompting Claude, working with the API and Claude Code, and
 
 [Contents on GitHub](https://github.com/yeasy/claude_guide/blob/main/en/SUMMARY.md) · [PDF releases (Chinese)](https://github.com/yeasy/claude_guide/releases/latest)
 
-<img src="../_images/claude_tech_guide_cover.png" width="210" alt="Claude Technical Guide cover">
+<img src="cover.png" width="210" alt="Claude Technical Guide cover">
 
 ## About This Book
 
