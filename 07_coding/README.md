@@ -38,4 +38,4 @@ Agentic Coding 是指 Claude 作为自主编程代理完成以下工作：
 | [7.7](7.7_routines.md) | Routines：Claude Code 自动化任务 |
 | [7.8](7.8_cowork.md) | Cowork：面向全员的 Agent 工具 |
 
-> 💡 **延伸阅读**：如需系统学习提示词工程技术，请参阅[《大模型提示词工程指南》](https://yeasy.gitbook.io/prompt_engineering_guide)。
+> 💡 **延伸阅读**：如需系统学习提示词工程技术，请参阅[《大模型提示词工程指南》](https://baohua.ai/books/prompt_engineering_guide/)；如需把编码智能体用于需求澄清、独立验证、评测选型和安全发布，请参阅[《AI 时代的软件工程》](https://baohua.ai/books/ai_software_engineering_guide/)。

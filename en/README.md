@@ -70,19 +70,20 @@ Before running `messages_api.py` against the live API, set `ANTHROPIC_API_KEY` a
 
 ## Further Reading
 
-- [Prompt Engineering Guide for Language Models](https://yeasy.gitbook.io/prompt_engineering_guide/) · Learn general prompting principles and practices.
-- [The Definitive Guide to Context Engineering for Language Models](https://yeasy.gitbook.io/context_engineering_guide/) · Move from prompt design to managing context in production.
-- [Agent Harness Engineering Guide](https://yeasy.gitbook.io/harness_engineering_guide/) · Understand the runtime infrastructure behind agents such as Claude Code.
+- [Prompt Engineering Guide](https://baohua.ai/books/prompt_engineering_guide/en/) · Learn general prompting principles and practices.
+- [Context Engineering Guide](https://baohua.ai/books/context_engineering_guide/en/) · Move from prompt design to managing context in production.
+- [Harness Engineering Guide](https://baohua.ai/books/harness_engineering_guide/en/) · Understand the runtime infrastructure behind agents such as Claude Code.
+- [Software Engineering in the Age of AI](https://baohua.ai/books/ai_software_engineering_guide/en/) · Deliver reliable software with coding agents such as Claude Code.
 
 <details>
 
 <summary>More books in the series</summary>
 
-- [AI for Complete Beginners](https://yeasy.gitbook.io/ai_beginner_guide/) · Start with the fundamentals.
-- [The Definitive Guide to Agentic AI](https://yeasy.gitbook.io/agentic_ai_guide/) · Explore agent architecture, multiagent collaboration, and AgentOps in depth.
-- [The Definitive Guide to Language Model Security](https://yeasy.gitbook.io/ai_security_guide/) · Learn about attacks, defenses, and governance in language model security.
-- [Mastering OpenClaw](https://yeasy.gitbook.io/openclaw_guide/) · Learn how to use an open-source agent framework and how it works.
-- [Language Model Principles and Architecture](https://yeasy.gitbook.io/llm_internals/) · Understand the principles and architecture underlying large language models.
+- [AI for Beginners](https://baohua.ai/books/ai_beginner_guide/en/) · Start with the fundamentals.
+- [Agentic AI Guide](https://baohua.ai/books/agentic_ai_guide/en/) · Explore agent architecture, multiagent collaboration, and AgentOps in depth.
+- [AI Security Guide](https://baohua.ai/books/ai_security_guide/en/) · Learn about attacks, defenses, and governance in language model security.
+- [OpenClaw Guide](https://baohua.ai/books/openclaw_guide/en/) · Learn how to use an open-source agent framework and how it works.
+- [LLM Internals](https://baohua.ai/books/llm_internals/en/) · Understand the principles and architecture underlying large language models.
 
 </details>
 

@@ -1,6 +1,6 @@
 # 第二章 提示工程核心技术
 
-[提示工程（Prompt Engineering）](https://yeasy.gitbook.io/prompt_engineering_guide) 是与 Claude 高效沟通的方法。好的提示词能让 Claude 的输出质量提升数倍。
+[提示工程（Prompt Engineering）](https://baohua.ai/books/prompt_engineering_guide/) 是与 Claude 高效沟通的方法。好的提示词能让 Claude 的输出质量提升数倍。
 
 > **提示工程 vs 上下文工程**：本章聚焦**单次交互层面**的提示技巧——如何措辞、结构化指令、设计示例和引导推理。这些是与 LLM 协作的基本功。[第十三章 §13.3](../13_advanced/13.3_context_engineering.md)介绍的“上下文工程”（Context Engineering）则是**系统架构层面**的实践：如何动态选择、组织和管理提供给模型的全部信息（包括 RAG 检索结果、工具输出、对话历史等）。提示工程解决“怎么说”，上下文工程解决“给什么”；本章的提示技巧是学习上下文工程的基础。
 

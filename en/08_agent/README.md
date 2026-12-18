@@ -39,4 +39,4 @@ An agent can:
 
 ---
 
-> 💡 **Further Reading**: For an in-depth look at agent architectures and multi-agent collaboration, see [*The Definitive Guide to Agentic AI*](https://yeasy.gitbook.io/agentic_ai_guide).
+> 💡 **Further Reading**: For an in-depth look at agent architectures and multi-agent collaboration, see [*Agentic AI Guide*](https://baohua.ai/books/agentic_ai_guide/en/).

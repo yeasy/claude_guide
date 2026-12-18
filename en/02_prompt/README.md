@@ -1,6 +1,6 @@
 # Chapter 2: Core Prompt Engineering Techniques
 
-[Prompt engineering](https://yeasy.gitbook.io/prompt_engineering_guide) is the practice of designing instructions and examples that help Claude produce useful results. Small changes to a prompt can have a substantial effect on quality.
+[Prompt engineering](https://baohua.ai/books/prompt_engineering_guide/en/) is the practice of designing instructions and examples that help Claude produce useful results. Small changes to a prompt can have a substantial effect on quality.
 
 > **Prompt engineering and context engineering**. This chapter focuses on **a single interaction**. It covers wording, structure, examples, and reasoning. [Section 13.3](../13_advanced/13.3_context_engineering.md) examines how the **application** selects and organizes the information the model receives, including retrieval-augmented generation (RAG) results, tool outputs, and conversation history. Prompt engineering addresses how to phrase a request. Context engineering determines what information to supply.
 

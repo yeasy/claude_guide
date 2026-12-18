@@ -42,4 +42,4 @@ MCP 是大模型访问外部资源和工具的统一接口标准，相当于 AI 
 
 ---
 
-> **📚 延伸阅读**：MCP 协议在 OpenClaw 中的实战集成案例，参见 [《OpenClaw 从入门到精通》第 12 章](https://yeasy.gitbook.io/openclaw_guide)；MCP 与上下文工程的结合，参见 [《大模型上下文工程权威指南》](https://yeasy.gitbook.io/context_engineering_guide)。
+> **📚 延伸阅读**：MCP 协议在 OpenClaw 中的实战集成案例，参见 [《OpenClaw 入门到精通》第 16.1 节](https://baohua.ai/books/openclaw_guide/16_claude_ecosystem/16.1_claude_integration.html)；MCP 与上下文工程的结合，参见 [《大模型上下文工程权威指南》](https://baohua.ai/books/context_engineering_guide/)。

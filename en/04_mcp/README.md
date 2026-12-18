@@ -42,4 +42,4 @@ MCP gives AI applications a common interface to tools and resources, much as **U
 
 ---
 
-> **📚 Further reading**: For practical examples of integrating MCP into OpenClaw, see [Chapter 12 of *OpenClaw: From Beginner to Expert*](https://yeasy.gitbook.io/openclaw_guide). For more on combining MCP with context engineering, see [*The Definitive Guide to Context Engineering for Language Models*](https://yeasy.gitbook.io/context_engineering_guide).
+> **📚 Further reading**: For practical examples of integrating MCP into OpenClaw, see [Section 16.1 of *OpenClaw Guide*](https://baohua.ai/books/openclaw_guide/en/16_claude_ecosystem/16.1_claude_integration.html). For more on combining MCP with context engineering, see [*Context Engineering Guide*](https://baohua.ai/books/context_engineering_guide/en/).

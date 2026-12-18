@@ -70,19 +70,20 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 
 ## 延伸阅读
 
-- [大模型提示词工程指南](https://yeasy.gitbook.io/prompt_engineering_guide/) · 学习通用提示词原理与实践。
-- [大模型上下文工程权威指南](https://yeasy.gitbook.io/context_engineering_guide/) · 从提示词设计扩展到生产环境中的上下文管理。
-- [智能体 Harness 工程指南](https://yeasy.gitbook.io/harness_engineering_guide/) · 理解 Claude Code 等智能体的运行基础设施。
+- [大模型提示词工程指南](https://baohua.ai/books/prompt_engineering_guide/) · 学习通用提示词原理与实践。
+- [大模型上下文工程权威指南](https://baohua.ai/books/context_engineering_guide/) · 从提示词设计扩展到生产环境中的上下文管理。
+- [智能体 Harness 工程指南](https://baohua.ai/books/harness_engineering_guide/) · 理解 Claude Code 等智能体的运行基础设施。
+- [AI 时代的软件工程](https://baohua.ai/books/ai_software_engineering_guide/) · 用 Claude Code 等编码智能体交付可靠的软件。
 
 <details>
 
 <summary>更多系列图书</summary>
 
-- [零基础学 AI](https://yeasy.gitbook.io/ai_beginner_guide/) · 从基础概念入门。
-- [智能体 AI 权威指南](https://yeasy.gitbook.io/agentic_ai_guide/) · 深入智能体架构、多智能体协作与 AgentOps。
-- [大模型安全权威指南](https://yeasy.gitbook.io/ai_security_guide/) · 学习大模型安全攻防与治理。
-- [OpenClaw 从入门到精通](https://yeasy.gitbook.io/openclaw_guide/) · 学习开源智能体框架的使用与原理。
-- [大模型原理与架构](https://yeasy.gitbook.io/llm_internals/) · 理解大语言模型的底层原理与架构。
+- [零基础学 AI](https://baohua.ai/books/ai_beginner_guide/) · 从基础概念入门。
+- [智能体 AI 权威指南](https://baohua.ai/books/agentic_ai_guide/) · 深入智能体架构、多智能体协作与 AgentOps。
+- [大模型安全权威指南](https://baohua.ai/books/ai_security_guide/) · 学习大模型安全攻防与治理。
+- [OpenClaw 入门到精通](https://baohua.ai/books/openclaw_guide/) · 学习开源智能体框架的使用与原理。
+- [大模型原理与架构](https://baohua.ai/books/llm_internals/) · 理解大语言模型的底层原理与架构。
 
 </details>
 

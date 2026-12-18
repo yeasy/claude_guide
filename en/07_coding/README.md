@@ -38,4 +38,4 @@ In agentic coding, Claude acts as an autonomous coding agent that performs the f
 | [7.7](7.7_routines.md) | Routines: Automated Tasks in Claude Code |
 | [7.8](7.8_cowork.md) | Cowork: An Agent Tool for Everyone |
 
-> 💡 **Further Reading**: For a systematic introduction to prompt engineering techniques, see the [Guide to Prompt Engineering for Language Models](https://yeasy.gitbook.io/prompt_engineering_guide).
+> 💡 **Further Reading**: For a systematic introduction to prompt engineering techniques, see the [Prompt Engineering Guide](https://baohua.ai/books/prompt_engineering_guide/en/). To apply coding agents to requirements, independent verification, evaluation, and safe releases, see [*Software Engineering in the Age of AI*](https://baohua.ai/books/ai_software_engineering_guide/en/).
