@@ -80,10 +80,12 @@ def run_tool_loop(
         blocks = [_plain_block(block) for block in _value(response, "content", [])]
         if stop_reason == "refusal":
             raise RuntimeError("Claude refused during the tool loop")
-        if stop_reason != "tool_use":
+        if stop_reason == "end_turn":
             answer = "".join(block.get("text", "") for block in blocks if block["type"] == "text")
             return ToolLoopResult(answer=answer, messages=tuple(messages))
 
+        if stop_reason != "tool_use":
+            raise RuntimeError(f"Incomplete tool loop response: {stop_reason}")
         calls = [block for block in blocks if block["type"] == "tool_use"]
         if not calls:
             raise RuntimeError("tool_use stop reason without a tool_use block")

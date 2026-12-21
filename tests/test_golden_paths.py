@@ -120,6 +120,13 @@ class GoldenPathTests(unittest.TestCase):
         with self.assertRaises(module.ClaudeRefusalError):
             module.send_message("unsafe", create=refused)
 
+    def test_truncated_messages_and_tool_replies_are_not_answers(self):
+        create = Mock(return_value=api_message(content=[], stop_reason="max_tokens"))
+        with self.assertRaisesRegex(RuntimeError, "max_tokens"):
+            load("messages_api").send_message("hello", create=create)
+        with self.assertRaisesRegex(RuntimeError, "max_tokens"):
+            load("tool_use_loop").run_tool_loop("hello", tools={}, create=create)
+
     def test_tool_loop_replays_assistant_call_and_matched_tool_result(self):
         module = load("tool_use_loop")
         calls = []

@@ -40,8 +40,11 @@ def send_message(
         max_tokens=1024,
         messages=[{"role": "user", "content": prompt}],
     )
-    if _value(response, "stop_reason") == "refusal":
+    stop_reason = _value(response, "stop_reason")
+    if stop_reason == "refusal":
         raise ClaudeRefusalError("Claude refused the request")
+    if stop_reason != "end_turn":
+        raise RuntimeError(f"Incomplete reply: {stop_reason}")
     return "".join(
         str(_block_value(block, "text", ""))
         for block in _value(response, "content", [])
