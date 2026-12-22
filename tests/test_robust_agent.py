@@ -1,55 +1,141 @@
-"""Run the bilingual 8.6 error-handling example without making API calls."""
+"""Run the contract review program in chapter 8.6 (both editions) without calling the API."""
 
 import re
+import sys
+import tempfile
+import types
 import unittest
 from pathlib import Path
-from types import SimpleNamespace
-from unittest.mock import AsyncMock, Mock, patch
+from unittest.mock import AsyncMock, patch
+
+from claude_agent_sdk import ProcessError, ResultMessage
 
 
 ROOT = Path(__file__).resolve().parents[1]
+LANGUAGES = ("", "en")
 
 
-def load_agent(language):
+def load_chapter(language):
     path = ROOT / language / "08_agent/8.6_agent_sdk_deep_dive.md"
-    text = path.read_text(encoding="utf-8").split("### 8.6.13 ", 1)[1]
-    blocks = re.findall(r"^```python\n(.*?)^```$", text, re.MULTILINE | re.DOTALL)
-    namespace = {"__name__": "chapter"}
-    client = Mock()
-    client.messages.create = AsyncMock()
-    with patch.dict("sys.modules", {"anthropic": Mock(AsyncAnthropic=Mock(return_value=client))}):
-        exec("\n".join(blocks[:3]), namespace)
-        agent = namespace["RobustAgent"]("test")
-    agent.error_handler.logger = Mock()
-    return agent, client.messages.create
+    blocks = re.findall(r"^```python\n(.*?)^```$", path.read_text(encoding="utf-8"), re.M | re.S)
+    module = types.ModuleType("contract_review")
+    with patch.dict(sys.modules, {"contract_review": module}):
+        exec(compile("\n\n".join(blocks), str(path), "exec"), module.__dict__)
+    return module
 
 
-class RobustAgentTests(unittest.IsolatedAsyncioTestCase):
-    async def test_retry_budget_and_circuit(self):
-        for language in ("", "en"):
-            for status, attempts in ((400, 1), (401, 1), (500, 3)):
+def result(**fields):
+    return ResultMessage(**{
+        "subtype": "success", "duration_ms": 1, "duration_api_ms": 1, "is_error": False,
+        "num_turns": 1, "session_id": "s", "stop_reason": "end_turn", "total_cost_usd": 0.1, **fields,
+    })
+
+
+def fake_query(replies, calls):
+    """Mimic one-shot query(): yield each run's result, then raise if it is an error."""
+
+    async def query(*, prompt, options):
+        reply = replies[min(len(calls), len(replies) - 1)]
+        calls.append(prompt)
+        if reply is not None:
+            yield reply
+            if reply.is_error:
+                raise ProcessError("Claude Code returned an error result")
+
+    return query
+
+
+def risks(*quotes, level="low"):
+    found = [{"clause": "1", "level": level, "reason": "r", "quote": quote} for quote in quotes]
+    return result(stop_reason="tool_use", structured_output={"risks": found})
+
+
+def api_error(status):
+    return result(is_error=True, stop_reason="stop_sequence", api_error_status=status)
+
+
+class ContractReviewTests(unittest.IsolatedAsyncioTestCase):
+    def load(self, language, *replies):
+        module, calls = load_chapter(language), []
+        module.query = fake_query(replies, calls)
+        return module, calls
+
+    async def test_retry_budget(self):
+        for language in LANGUAGES:
+            for status, attempts in ((400, 1), (401, 1), (429, 3), (500, 3)):
                 with self.subTest(language=language, status=status):
-                    agent, create = load_agent(language)
-                    error = RuntimeError("request failed")
-                    error.status_code = status
-                    create.side_effect = error
+                    module, calls = self.load(language, api_error(status))
                     with patch("asyncio.sleep", new=AsyncMock()):
-                        result = await agent.process_with_error_handling({})
-                        self.assertEqual(result["status"], "error")
-                        self.assertEqual(create.await_count, attempts)
-                        if status == 500:
-                            self.assertTrue(agent.get_health_status()["circuit_breaker_open"])
-                            await agent.process_with_error_handling({})
-                            self.assertEqual(create.await_count, attempts)
+                        with self.assertRaises(module.RunFailed) as caught:
+                            await module.run_with_retry("p", module.base_options(ROOT))
+                    self.assertEqual((caught.exception.status, len(calls)), (status, attempts))
 
-    async def test_only_completed_text_counts_as_success(self):
-        for language in ("", "en"):
-            for reason in ("refusal", "max_tokens", "end_turn"):
-                with self.subTest(language=language, reason=reason):
-                    agent, create = load_agent(language)
-                    create.return_value = SimpleNamespace(
-                        content=[SimpleNamespace(type="text", text="reply")], stop_reason=reason
-                    )
-                    result = await agent.process_with_error_handling({})
-                    self.assertEqual(result["status"], "success" if reason == "end_turn" else "error")
-                    self.assertEqual(create.await_count, 1)
+    async def test_only_completed_runs_count_as_success(self):
+        unusable = (
+            result(stop_reason="refusal"),
+            result(stop_reason="max_tokens"),
+            result(subtype="error_max_turns", is_error=True),
+            result(subtype="error_max_budget_usd", is_error=True),
+            None,
+        )
+        for language in LANGUAGES:
+            for reply in unusable:
+                with self.subTest(language=language, reply=reply):
+                    module, calls = self.load(language, reply)
+                    with self.assertRaises(module.RunFailed):
+                        await module.run_with_retry("p", module.base_options(ROOT))
+                    self.assertEqual(len(calls), 1)
+            for reason in ("end_turn", "tool_use"):
+                module, _ = self.load(language, result(stop_reason=reason, result="ok"))
+                self.assertEqual((await module.run_once("p", module.base_options(ROOT))).text, "ok")
+
+    async def test_iteration_returns_the_accepted_draft(self):
+        for language in LANGUAGES:
+            with self.subTest(language=language), tempfile.TemporaryDirectory() as folder:
+                contract = Path(folder) / "a.md"
+                contract.write_text("Fees may\nrise at any time.", encoding="utf-8")
+                module, calls = self.load(language, risks("invented"), risks("rise at any time", level="high"))
+                report = await module.review_contract(contract)
+                self.assertEqual([item["quote"] for item in report["risks"]], ["rise at any time"])
+                self.assertTrue(report["needs_lawyer"])
+                self.assertAlmostEqual(report["cost_usd"], 0.2)
+                self.assertIn("invented", calls[1])
+
+                module, calls = self.load(language, risks("invented"))
+                with self.assertRaises(module.RunFailed):
+                    await module.review_contract(contract)
+                self.assertEqual(len(calls), 3)
+
+    async def test_batch_stops_on_outage_and_resumes(self):
+        for language in LANGUAGES:
+            with self.subTest(language=language), tempfile.TemporaryDirectory() as folder:
+                paths = []
+                for name in ("a", "b", "c"):
+                    paths.append(Path(folder) / f"{name}.md")
+                    paths[-1].write_text(f"clause {name}", encoding="utf-8")
+                cache = Path(folder) / "cache"
+                module, calls = self.load(language, risks("clause a"), api_error(401))
+                reports, failures = await module.review_all(paths, cache, limit=1)
+                self.assertEqual([item["contract"] for item in reports], ["a.md"])
+                self.assertEqual((set(failures), len(calls)), ({"b.md", "c.md"}, 2))
+
+                module, calls = self.load(language, risks("clause"))
+                reports, failures = await module.review_all(paths, cache)
+                self.assertEqual((len(reports), failures, len(calls)), (3, {}, 2))
+
+    async def test_path_guard_denies_paths_outside_the_folder(self):
+        for language in LANGUAGES:
+            with self.subTest(language=language), tempfile.TemporaryDirectory() as parent:
+                root = Path(parent) / "contracts"
+                root.mkdir()
+                (Path(parent) / "secret").write_text("x")
+                (root / "link").symlink_to(Path(parent) / "secret")
+                guard = load_chapter(language).path_guard(root)
+                for raw, allowed in (("a.md", True), (str(root / "a.md"), True), ("../secret", False),
+                                     ("link", False), ("/etc/hosts", False), ("", False)):
+                    decision = await guard({"tool_input": {"file_path": raw}, "cwd": str(root)}, None, None)
+                    self.assertEqual(decision == {}, allowed, raw)
+
+
+if __name__ == "__main__":
+    unittest.main()

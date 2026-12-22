@@ -2,150 +2,40 @@
 
 ## Review of Key Points
 
-### 13.1 Claude 4.x Today and the Outlook for Claude 5
+### 13.1 The Claude 5 Family: Current Models and Migration Evaluation
 
-#### Current Capabilities and Compatibility Baselines
-
-**Confirmed Areas of Strength**
-- Claude Opus 5.5, Claude Sonnet 5.5, and Claude Fable 5.2 build on Anthropic’s strengths in long-context processing, complex reasoning, and agent workflows.
-- Claude Sonnet 5.5 is the current general-purpose workhorse. Sonnet 4.6 and Sonnet 5 serve only as baselines for migrating existing systems, comparing regression results, and handling fallbacks. Claude Opus 5.5 is the current model in the Opus tier, released on 2026-09-22. Opus 5 and Opus 4.8/4.7/4.6 have moved to Legacy models. Opus 5.5 suits exceptionally complex software engineering and reasoning tasks. Evaluate Fable 5.2 when you need greater capabilities.
-- Prompt Caching, the Batch API, Claude Code, MCP, and related tools make it easier to deploy applications and control costs.
-
-#### Three Model Tiers Plus a Flagship
-
-| Model | Role | Cost | Best Use Cases |
+| Model | Role | Input / output (per million tokens) | Tasks to evaluate it on first |
 |-----|------|------|--------|
-| Claude Haiku 5.5 | Lightweight and fast | $0.10/$0.50 ($0.50/$2.50 for prompts over 100K tokens) | Real-time, high-volume workloads |
-| Claude Sonnet 5.5 | General-purpose workhorse | $2.00/$10.00 | Balanced performance for general tasks at lower unit prices than Sonnet 4.6 |
-| Claude Opus 5.5 | Current Opus model | $4.00/$20.00 | Exceptionally difficult engineering tasks and in-depth reasoning |
-| Claude Fable 5.2 | Current Fable model (released 2026-11-09) | $8.00/$40.00 | Classifier refusals and fallbacks require separate testing |
-| Claude Sonnet 4.6 | Migration compatibility and fallback baseline | $3.00/$15.00 | Do not use as the default for new projects |
+| Claude Haiku 5.5 | Lightweight and fast | $0.10/$0.50 ($0.50/$2.50 for prompts over 100K tokens) | Real-time, high-volume work |
+| Claude Sonnet 5.6 | General-purpose workhorse | $2.00/$10.00 | Well-scoped coding and agent tasks |
+| Claude Opus 5.6 | Anthropic’s recommended starting point | $4.00/$20.00 | Long-running coding and in-depth reasoning |
+| Claude Fable 5.2 | Highest capability | $8.00/$40.00 | Tasks where Opus still falls short. Test refusals and fallbacks separately |
 
-#### A Framework for Evaluating Claude 5
-
-The main text of this chapter was written before Claude 5 launched. It deliberately avoided predicting specific release dates, parameter counts, or precise benchmark scores. The official release of Claude Fable 5 / Mythos 5 on 2026-06-09 demonstrated the value of this launch-day checklist (see the fourth subsection of Section 13.1 for the results):
-
-- **Model family and positioning**: Does the Haiku / Sonnet / Opus tier structure remain in place?
-- **Context window**: Does the window continue to grow, or is the emphasis shifting toward retrieval efficiency and stability?
-- **Reasoning interface**: Are thinking and adaptive thinking becoming more unified?
-- **Tools and agent workflows**: Are the SDK, Claude Code, and MCP updated alongside the models?
-- **Pricing structure**: How do the relative costs of input, output, caching, and batch processing change?
-- **Safety and system cards**: Does Anthropic provide new risk analyses and usage limits?
+- Thinking is always on for Fable 5.2, Opus 5.6, and Sonnet 5.6, and only `effort` adjusts its depth. On Haiku 5.5, you can turn it off at `high` or below.
+- Moving from 5.5 to 5.6 does not change unit prices, but it brings breaking changes in API behavior. Check every call site against the list first.
+- Judge an upgrade by pass rate and cost per success on your own evaluation set. Then roll it out gradually and keep a rollback path.
 
 ### 13.2 A Practical Guide to Managing Long Conversations
 
-#### Core Benefits
+- The application stores the full history. Each request carries only the checkpoint, the latest turns, and relevant excerpts.
+- Write key decisions into a checkpoint. Do not assume the model remembers the entire history.
+- For short conversations, use prompt caching. Consider sending only a relevant window when the history is very long and each question touches a small part of it.
 
-Long conversation management relies on application-level context engineering:
-- The application stores the complete conversation history persistently.
-- Each request includes only relevant history, summaries, and necessary evidence.
-- Costs scale with the number of tokens actually sent to the model and read from the cache.
-- Key facts require explicit checkpoints and references. You cannot assume the model automatically remembers the entire conversation.
+At Opus 5.6 prices, with 200 tokens per question, 300 per answer, and 10 turns per visit (see Section 13.2.7 for the calculation):
 
-#### Production-Ready Implementation
-
-This chapter provides a complete, production-ready code example that includes:
-- **Comprehensive error handling**: Retry logic, API exception handling, and timeout management.
-- **Cost tracking**: Automatic cost calculations for each request and cost reports.
-- **Automatic summarization**: A summary every 50 messages to improve context management.
-- **Logging**: Complete operational logs for debugging and monitoring.
-
-#### Conversation Lifecycle
-
-1. **Initial phase** (0–100 messages)
-   - Include all messages.
-   - Establish interaction patterns.
-   - Costs grow linearly.
-
-2. **Growth phase** (100–1,000 messages)
-   - Conversations become more complex.
-   - Add topic tags and summary checkpoints.
-   - Context selection becomes critical.
-
-3. **Steady state** (1,000+ messages)
-   - Group messages by topic at a finer level of detail.
-   - Produce periodic, in-depth summaries.
-   - Document key decisions.
-
-#### Best Uses of a 1M-Token Context Window
-
-1. **Full codebase analysis** - Load an entire midsize project for code review.
-2. **Research synthesis across documents** - Synthesize findings from multiple research papers or reports.
-3. **Complete context for long-term projects** - Include all documentation, code, and decision records.
-
-#### Cost-Benefit Analysis
-
-**An ongoing conversation with 1,000 messages** (Claude Opus 4.6 at $5/$25, see Section 13.2.13):
-- Traditional approach: $878.75 (include the complete history in every request)
-- With caching: $106.00 (include only relevant portions, saving 88%)
-- Batch API: $439.38 (allow deferred processing, saving 50%)
-
-**Key recommendation**: Use prompt caching for low-latency applications and the Batch API for tasks that do not require real-time processing.
+| Turns | Resend full history | Full history with caching | Relevant window only |
+|------|--------------|----------------|--------------|
+| 50 | $3.19 | $0.85 | $1.78 |
+| 500 | $256.90 | $46.70 | $19.24 |
 
 ### 13.3 Context Engineering Overview
 
-#### From Prompt Engineering to Context Engineering
+- **Write**: State the role, boundaries, and output requirements in the system prompt. Include only what the model does not already know.
+- **Select**: Retrieve material relevant to the question, set a minimum relevance score, and say so when nothing is found.
+- **Compress**: Summaries, structured extraction, and deduplication all lose information. Keep key figures and exact quotations.
+- **Isolate**: Label the source of every passage. Treat external content as data, not as instructions.
 
-The shift from **prompt engineering** to **context engineering**
-
-Key insight: **What information you provide matters more than how you ask.**
-
-Observations from practice:
-- Optimizing context by providing the right information usually offers more room for improvement than refining prompt wording.
-- For knowledge-intensive tasks, sufficient context can compensate for gaps in the model’s knowledge.
-
-#### Four Core Strategies
-
-**1. Writing**
-- Create high-quality system prompts.
-- Write detailed background information.
-- Provide reference materials and examples.
-- Invest once and reuse the results over time.
-
-**2. Selection**
-- Use vector search and semantic similarity.
-- Select information using structured metadata.
-- Score items by priority and importance.
-- Avoid redundant information.
-
-**3. Compression**
-- Summarize content (50–80% compression).
-- Extract structured information (40–70% compression).
-- Remove duplicates (10–30% compression).
-- Preserve the value of the information.
-
-**4. Isolation**
-- Separate information from different sources.
-- Clearly distinguish facts from assumptions.
-- Use XML tags to structure content.
-- Apply version control.
-
-#### Dynamic Context Engineering with MCP
-
-This chapter provides a complete MCP integration example that demonstrates the following:
-
-**Dynamic context construction**:
-- Analyze user queries to determine what types of context they require.
-- Use MCP tools to retrieve information dynamically from multiple sources, including GitHub and databases.
-- Build context in real time to avoid stale information.
-
-**Advantages over traditional RAG**:
-
-| Feature | Traditional RAG | MCP-Driven Approach |
-|-----|---------|---------|
-| Data sources | Static knowledge base | Multiple dynamic sources |
-| Update frequency | Periodic reindexing | Real time |
-| Context selection | Vector similarity | Intelligent analysis |
-| Best suited for | Static documents | Rapidly changing data |
-
-#### RAG and Context Engineering
-
-Retrieval-augmented generation (RAG) is a practical tool for context engineering:
-
-1. Retrieval - Fetch relevant documents from a knowledge base or retrieve them dynamically through MCP.
-2. Compression - Remove redundancy and retain key information.
-3. Isolation - Label sources and their credibility.
-4. Generation - Generate an answer from carefully constructed context.
+Use retrieval over a prebuilt index when documents are stable and queries depend on semantic matching. Use MCP to fetch data live when it changes quickly or requires exact queries. When verifying, first check whether the right material was found, then whether the answer is grounded in it.
 
 ### 13.4 Interpreting Model Internals
 
@@ -155,55 +45,13 @@ Retrieval-augmented generation (RAG) is a practical tool for context engineering
 - **Anthropic’s published work**: Interpretability research continues to advance, particularly on emotion vectors, including causal steering experiments with the desperation vector, and the persona selection model. Consult Anthropic’s official publications for the papers and blog posts (see the verified links at the end of the section).
 - **Implications for application developers**: Interpretability findings can guide prompt design and safety guardrails, but they do not guarantee model behavior.
 
-## Key Data at a Glance
-
-### Capability Overview (Confirmed Trends)
-
-| Dimension | Current Status of Claude 4.6 / 4.7 / 4.8 | What to Watch in Future Models |
-|------|--------------------|------------------|
-| Reasoning | Complex reasoning and planning continue to improve | Whether thinking becomes more controllable and performance more stable on long-running tasks |
-| Programming | Sonnet/Opus perform well on coding tasks and agent workflows | Whether their advantage grows on tasks spanning entire codebases |
-| Multimodality | Vision is more closely integrated with tool workflows | Whether native audio, video, and real-time interaction capabilities improve |
-| Context | Published specifications now list a 1M-token window for Opus 5.5, Sonnet 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, and Opus 4.6. Sonnet 4.6 is the migration compatibility baseline. | Whether context windows grow beyond 1M tokens or models use the available context more efficiently |
-
-### Pricing Reference
-
-| Model | Input | Output | Cache Writes | Cache Reads |
-|-----|------|------|---------|---------|
-| Claude Haiku 5.5 (prompts up to 100K tokens) | $0.10/M | $0.50/M | $0.125/M | $0.01/M |
-| Claude Sonnet 5.5 | $2.00/M | $10.00/M | $2.50/M | $0.10/M |
-| Claude Sonnet 4.6 (compatibility baseline) | $3.00/M | $15.00/M | $3.75/M | $0.30/M |
-| Claude Opus 5.5 | $4.00/M | $20.00/M | $5.00/M | $0.20/M |
-
-> Note: Opus 5.5 (released 2026-09-22) is the current Opus model. Cache reads cost 5% of the base input price, compared with 10% for most models. Opus 5 and Opus 4.8/4.7/4.6 have moved to the official Legacy models group. Global access to Fable 5 was restored. On 2026-09-01, Fable 5.1 replaced Fable 5, which moved to Legacy. Fable 5.2 ($8/$40) then replaced Fable 5.1 on 2026-11-09. Sonnet 5.5 (released 2026-09-28) is the default starting point for evaluating models for new projects. It costs the same as Sonnet 5, and $2/$10 is now the standard rate. See the table above and [Appendix E](../12_appendix/12.5_pricing.md) for model and cache pricing.
-
-### Cost Comparison for Long Conversation Management
-
-**A 1,000-message conversation over 10 days**:
-
-| Approach | Total Cost | Relative to the Traditional Approach |
-|-----|------|-----------|
-| Traditional approach (no optimization) | $878.75 | 100% |
-| Prompt caching | $106.00 | 12% (88% savings) |
-| Batch API (50% discount) | $439.38 | 50% (50% savings) |
-
-For long conversations, prompt caching can cut costs by 88%, making it the most economical option.
-
-### Evolution of the Context Window
-
-| Period | Window Size | Equivalent Number of Chinese Characters | Application Limits |
-|-----|---------|-----------|--------|
-| Current | 1M | Approximately 700,000–1,000,000 (varies with the tokenizer and the mix of Chinese and English) | Entire projects and integration of multiple sources |
-| Near term (expected) | More efficient use of 1M tokens | Same as above | Longer task sequences and more complex context orchestration |
-| Long term | External memory in the application + model context window | Depends on retrieval and compression | Full knowledge bases and complete histories require external storage and retrieval |
-
 ## Practical Checklist
 
 ### Immediate Actions
 
 - [ ] Evaluate whether your application uses the best model for its needs.
 - [ ] Set up cost monitoring and performance benchmarks.
-- [ ] Start designing a five-part system prompt.
+- [ ] Trim the system prompt and remove what the model already knows.
 - [ ] Plan context optimization for your RAG system.
 - [ ] Develop a strategy for managing long conversations.
 
@@ -215,20 +63,18 @@ For long conversations, prompt caching can cut costs by 88%, making it the most 
 - [ ] Implement prompt caching to reduce costs.
 - [ ] Thoroughly evaluate where long conversation management is useful.
 
-### Long-Term Preparation (6–12 Months)
+### Ongoing
 
-- [ ] Monitor official announcements of future Claude models.
-- [ ] Refactor the application architecture to support larger context windows.
-- [ ] Build a comprehensive context management platform.
-- [ ] Expand MCP integration to retrieve context dynamically.
-- [ ] Establish a feedback loop for continuous improvement.
+- [ ] When a new model is released, use the checklist in Section 13.1 to decide whether to migrate.
+- [ ] Add requests that failed in production to the evaluation set.
+- [ ] Expand MCP integration as needed to retrieve context dynamically.
 
 ## Frequently Asked Questions
 
-### Q1: Should I wait for Claude 5 before upgrading my architecture?
+### Q1: Should I upgrade as soon as a new model is released?
 
-**A**: No. Fable 5 launched, became temporarily unavailable, and returned to service. Sonnet 5 introduced migration constraints. These changes illustrate why systems need interchangeable models, configurable routing, and visibility into costs. After each change in availability:
-1. Run offline tests using your application’s evaluation set.
+**A**: Not immediately, but evaluate it soon. First make models interchangeable, routing configurable, and costs visible. Then follow the same steps for every upgrade:
+1. Compare the old and new models offline on your own evaluation set.
 2. Check API parameters, pricing, and safety limits.
 3. Roll out the change to a small share of traffic for critical applications.
 4. Keep rollback and fallback strategies in place.
@@ -249,7 +95,7 @@ For long conversations, prompt caching can cut costs by 88%, making it the most 
 |-----|-----|
 | QPS > 100, low latency | Haiku |
 | Standard tasks, balanced performance | Sonnet |
-| Complex reasoning, high quality | Opus 5.5 |
+| Complex reasoning, high quality | Opus 5.6 |
 | Unsure | Run a small-scale benchmark |
 
 ### Q4: Is context engineering harder than prompt engineering?
@@ -289,17 +135,7 @@ For long conversations, prompt caching can cut costs by 88%, making it the most 
 
 ## Summary
 
-Sections 13.1–13.3 cover three directions in the evolution of AI applications. Section 13.4 examines the internal mechanisms behind these capabilities and risks:
-
-1. **Greater depth** (future models): Continued improvements in the models’ own capabilities.
-2. **Broader scope** (long conversation management): New ways to organize context at the application layer.
-3. **Deeper optimization** (context engineering): A shift in how we work with models.
-
-Together, these three directions will shape the next generation of AI applications:
-
-- **Smarter** through better context engineering.
-- **Longer interactions** through long conversation management and larger context windows.
-- **More capable** through future model upgrades and architectures that allow models to be replaced.
+This chapter addresses three questions: which model to choose, which history to keep, and what material to supply. The answers come from your own evaluation set and actual usage, not from general conclusions. Section 13.4 explains the internal origins of these capabilities and risks. It can help you diagnose problems, but it does not replace evaluation.
 
 ---
 

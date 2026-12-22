@@ -2,8 +2,6 @@
 
 > **A note on chapter numbering**: The main text ends at Chapter 11. Chapter 12 is reserved for the **appendices**, so this advanced chapter is numbered 13. The sidebar lists the API reference, FAQ, glossary, pricing, model comparisons, and a checklist for verifying frequently changing facts under “Appendices.”
 
-This chapter distinguishes between confirmed information and informed speculation. The former follows the latest official documentation. The latter draws on industry trends.
-
 ## Chapter Overview
 
 Previous chapters covered Claude’s existing capabilities, tool ecosystem, and application patterns. This chapter explores advanced capabilities, including the latest model features, long conversation management, and context engineering practices, to help you move from basic use to building systems with Claude.
@@ -12,32 +10,23 @@ Previous chapters covered Claude’s existing capabilities, tool ecosystem, and 
 
 The chapter has four related sections:
 
-### 13.1 Claude 4.x Today and the Outlook for Claude 5
+### 13.1 The Claude 5 Family: Current Models and Migration Evaluation
 
-This section covers two categories of information:
+- How to choose among current models and which one to evaluate first
+- Default thinking and effort behavior, and each model’s knowledge cutoff
+- A checklist for migrating to 5.6
+- Using your own evaluation set to decide whether an upgrade is worthwhile
 
-**Confirmed features** (based on Anthropic’s official documentation):
-- An overview of capabilities across the Claude 4.5/4.6/4.7/4.8 families
-- Capability limits explicitly stated in official documentation and release notes
-- Areas where Anthropic has confirmed it is investing in technology
-- A decision framework for model selection
-- Guidelines for balancing cost and performance
-
-**Outlook and speculation** (based on industry trends and explicitly labeled as unofficial predictions):
-- Capabilities Claude 5 might offer
-- Models, interfaces, pricing, and safety limits to verify at release
-
-**Key point**: Distinguishing confirmed facts from informed speculation helps you understand what Claude can do today and prepare for possible changes.
+**Key point**: Models change every few months. What lasts is your evaluation set, replaceable configuration, and rollback path, not conclusions about one generation.
 
 ### 13.2 A Practical Guide to Managing Long Conversations
 
 Long conversation management is an application-level engineering pattern, not the official name of a standalone product. This section explores how to combine context windows, prompt caching, summarization, retrieval, and memory to support long-running projects:
 
-- Core principles of long conversation management and how it works
-- Managing the lifecycle of a long conversation
-- Making the most of context windows on the order of 1M tokens
-- Conversation branching and multithreading techniques
-- Practical tips and cost optimization
+- The problems long conversations run into and four tools for handling them
+- A runnable conversation manager
+- Checkpoints, topics, and branches
+- Cost calculations for three approaches and how to choose among them
 
 **Key point**: Managing long conversations does not give you unlimited context. The application stores the complete history and reliably brings the evidence needed for the current task back into each request.
 
@@ -45,11 +34,11 @@ Long conversation management is an application-level engineering pattern, not th
 
 Context engineering is replacing prompt engineering as the dominant approach to interacting with large language models (LLMs). This section covers:
 
-- Why context engineering is replacing prompt engineering
-- Four core strategies: write, select, compress, and isolate
-- Context engineering practices for Claude
-- The roles of RAG and MCP in context engineering
-- Real-world examples and best practices
+- Why you cannot just load everything into the window
+- Four strategies: write, select, compress, and isolate
+- Q&A with citations: retrieval, request assembly, and response handling
+- Connecting dynamic sources through MCP
+- Verifying retrieval first, then answers
 
 **Key point**: What you give the model matters as much as how you ask. Sufficient, well-organized context can compensate for less refined prompt wording and may even have a greater impact than refining the wording itself.
 
@@ -68,15 +57,15 @@ This section introduces Anthropic’s latest interpretability research. It exami
 
 ### Quick Start (15 Minutes)
 
-1. Read “Important Notice” and “Current Core Model Families” in Section 13.1.
-2. Skim Section 13.1.10, “What to Check First When a Model Is Released.”
-3. Familiarize yourself with the “Four Core Strategies” framework in Section 13.3.
+1. Read Section 13.1.1, “Current Models and Where to Start.”
+2. Skim Section 13.2.8, “Choosing an Approach.”
+3. Skim Section 13.3.9, “Implementation Checklist.”
 
 ### Standard Path (1–2 Hours)
 
-1. Read all of Section 13.1, focusing on “Knowledge Cutoff Dates and Capability Limits,” “What to Check First When a Model Is Released,” and “Model Selection Recommendations.”
-2. Study “Strategies for Managing Long Conversations” in Section 13.2.
-3. Explore “Context Engineering in Practice” in Section 13.3 in depth.
+1. Read all of Section 13.1, focusing on the migration checklist and how to evaluate an upgrade.
+2. Run the conversation manager in Section 13.2.4 and compare it with the cost calculations in Section 13.2.7.
+3. Run the examples in Sections 13.3.3 through 13.3.8.
 
 ### In-Depth Path (3–4 Hours)
 
@@ -96,20 +85,9 @@ Review these chapters if you encounter unfamiliar concepts.
 
 ## Key Concepts
 
-### Claude 4.x and Claude 5
+### Current Models
 
-- **4.5**: A stable release that balances cost and performance
-- **4.6**: A performance upgrade with substantial improvements in reasoning. Check the official documentation for 1M context availability and billing.
-- **4.7**: The previous-generation flagship, with strong performance in software engineering and complex reasoning
-- **4.8**: The flagship in the Opus tier at launch (2026-05-28). It improved on 4.7 in long-horizon agentic coding, effort calibration, and tool invocation. Opus 5 succeeded it on 2026-07-24, and Anthropic now lists it under Legacy models.
-- **5**: Global access to **Claude Fable 5** ($10/$50, 1M context, 128K output, Adaptive Thinking always on) resumed on 2026-07-01 after a pause in June. **Claude Mythos 5** is not generally available. Organizations must apply and pass verification through an Anthropic program such as the Cyber Verification Program. **Claude Sonnet 5** has been released (see the migration checklist in Section 13.1).
-- **5.x**: The official model overview currently lists **Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5**. Opus 5.5 (2026-09-22) succeeded Opus 5 as Anthropic’s recommended starting point. Fable 5.1, Fable 5, Opus 5, and Sonnet 5 have moved to Legacy models (see Section 13.1 and Appendix G).
-
-### The Evolution of Context Windows
-
-- **Today**: Context windows on the order of 1M tokens (see each platform’s documentation for availability)
-- **Near term**: Continued improvements in the reliability of long-context processing and compression
-- **Long term**: More efficient use of long context windows, caching, compression, and external memory, without assuming that context can ever be truly unlimited
+Anthropic’s four recommended models are **Fable 5.2, Opus 5.6, Sonnet 5.6, and Haiku 5.5**. All have a 1M-token context window. If you are unsure, evaluate Opus 5.6 first. **Claude Mythos 5.2** is not generally available. Access requires an application and is limited to organizations that pass an Anthropic verification program, such as the Cyber Verification Program. For changes across generations, see [Appendix H](../12_appendix/12.8_version_migration.md).
 
 ### The Central Shift in the New Paradigm
 
@@ -126,7 +104,7 @@ From **“How should I ask?”** to **“What should I provide?”**
 
 After reading this chapter, you should be able to answer the following questions:
 
-1. If Claude 5 is released in the future, which capabilities, interfaces, and cost limits should I check first?
+1. When I migrate from an older model to 5.6, which calls will fail outright, and how do I decide whether the upgrade is worthwhile?
 2. What are the core principles of long conversation management? How can I apply them in my projects?
 3. What is context engineering? How does it differ fundamentally from prompt engineering?
 4. How should I optimize costs when working with a 1M-token context window?
@@ -135,7 +113,7 @@ After reading this chapter, you should be able to answer the following questions
 
 ## What This Chapter Offers
 
-Alongside theory and predictions, this chapter provides detailed cost calculations and optimization strategies, decision trees and matrices for choosing models for specific scenarios, and runnable Python examples for each major concept.
+The Python examples in Sections 13.2 and 13.3 run as written. Retrieval uses a deterministic local stand-in, and the model client is passed in from outside, so you can test them without an API key. Replace the embedding function and the client when you connect real services. Sections 13.1 and 13.4 focus on how to make decisions, and any code there is illustrative.
 
 ## Reflection and Discussion
 

@@ -6,7 +6,7 @@ Agent engineering extends a conversational model into a system that can plan, ac
 
 #### Components of an Agent
 
-*   **Brain (LLM)**: The central decision maker. For new projects, start by evaluating Claude Sonnet 5.5. For existing Sonnet 4.6 and Sonnet 5 workloads, follow the migration checklist and roll out upgrades gradually.
+*   **Brain (LLM)**: The central decision maker. For new projects, start by evaluating Claude Sonnet 5.6. For existing Sonnet 4.6, Sonnet 5, and Sonnet 5.5 workloads, follow the migration checklist and roll out upgrades gradually.
 *   **Planning (ReAct/Plan-Solve)**: Determines whether the agent decides one step at a time or plans ahead before acting.
 *   **Memory (RAG/VectorDB)**: Gives the agent long-term memory beyond the limits of its context window.
 *   **Action (MCP)**: Lets the agent interact with the outside world.

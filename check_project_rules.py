@@ -52,7 +52,7 @@ SONNET_46_ALLOWLIST: dict[tuple[str, int], str] = {
     **_sonnet_46_entries(
         "01_intro/1.2_model_family.md",
         (76,),
-        "Sonnet 5.5 unit price stated against the 4.6 baseline it replaces.",
+        "Sonnet 5.6 unit price stated against the 4.6 baseline it replaces.",
         english_lines=(76,),
     ),
     **_sonnet_46_entries(
@@ -68,12 +68,6 @@ SONNET_46_ALLOWLIST: dict[tuple[str, int], str] = {
         english_lines=(24,),
     ),
     **_sonnet_46_entries(
-        "13_advanced/summary.md",
-        (19,),
-        "Sonnet 5 unit price stated against the 4.6 baseline it replaces.",
-        english_lines=(19,),
-    ),
-    **_sonnet_46_entries(
         "01_intro/1.1_born.md",
         (76,),
         "Historical release timeline entry for the February 2026 launch.",
@@ -81,15 +75,15 @@ SONNET_46_ALLOWLIST: dict[tuple[str, int], str] = {
     ),
     **_sonnet_46_entries(
         "12_appendix/12.8_version_migration.md",
-        (25, 54, 58),
+        (25, 55, 59),
         "Historical model-family evolution and the 4.5-to-4.6 comparison.",
-        english_lines=(25, 54, 58),
+        english_lines=(25, 55, 59),
     ),
     **_sonnet_46_entries(
         "12_appendix/12.8_version_migration.md",
-        (33, 50),
+        (33, 51),
         "Sonnet 5 migration target and legacy thinking compatibility reference.",
-        english_lines=(33, 50),
+        english_lines=(33, 51),
     ),
     **_sonnet_46_entries(
         "10_optimization/10.2_caching.md",
@@ -194,18 +188,6 @@ SONNET_46_ALLOWLIST: dict[tuple[str, int], str] = {
         english_lines=(31,),
     ),
     **_sonnet_46_entries(
-        "12_appendix/12.6_model_comparison.md",
-        (34, 54, 68, 70, 89, 109, 140, 153, 163, 172, 197, 211, 434, 632, 639, 660, 816, 822),
-        "Historical comparison snapshot; the chapter notice forbids production routing from it.",
-        english_lines=(34, 54, 68, 70, 89, 109, 140, 153, 163, 172, 197, 211, 434, 633, 640, 661, 818, 824),
-    ),
-    **_sonnet_46_entries(
-        "12_appendix/12.6_model_comparison.md",
-        (9, 315, 327, 402, 432, 448, 544, 825, 830, 836),
-        "Explicit Sonnet 5 migration, token recount, legacy baseline, or rollback guidance.",
-        english_lines=(9, 315, 327, 402, 432, 448, 545, 828, 833, 839),
-    ),
-    **_sonnet_46_entries(
         "12_appendix/12.7_volatile_facts.md",
         (18,),
         "Volatile-facts ledger records required changes for a 4.6-to-5 migration.",
@@ -225,21 +207,9 @@ SONNET_46_ALLOWLIST: dict[tuple[str, int], str] = {
     ),
     **_sonnet_46_entries(
         "13_advanced/13.1_claude5_preview.md",
-        (17, 60, 64, 66, 20, 80, 105),
-        "Explicit Sonnet 5 migration checklist and legacy compatibility reference.",
-        english_lines=(17, 60, 64, 66, 20, 80, 105),
-    ),
-    **_sonnet_46_entries(
-        "13_advanced/13.2_infinite_chats.md",
-        (962,),
-        "Legacy model retained only as a context-window compatibility baseline.",
-        english_lines=(962,),
-    ),
-    **_sonnet_46_entries(
-        "13_advanced/summary.md",
-        (11, 22, 167, 175),
-        "Summary explicitly limits 4.6 to migration, compatibility, and rollback.",
-        english_lines=(11, 22, 167, 175),
+        (49, 61),
+        "Migration table and checklist rows whose source model is Sonnet 4.6.",
+        english_lines=(49, 61),
     ),
 }
 

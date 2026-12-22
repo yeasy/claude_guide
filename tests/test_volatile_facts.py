@@ -71,6 +71,8 @@ class VolatileFactsTests(unittest.TestCase):
             "status=resolved-conflict",
             "`claude-opus-5`",
             "`claude-sonnet-5`",
+            "`claude-opus-5-6`",
+            "`claude-sonnet-5-6`",
             "`claude-opus-5-5`",
             "`claude-sonnet-5-5`",
             "`claude-fable-5-1`",
@@ -118,7 +120,6 @@ class VolatileFactsTests(unittest.TestCase):
         historical_snapshots = {
             "01_intro/1.1_born.md": 1,
             "12_appendix/12.3_glossary.md": 1,
-            "13_advanced/13.1_claude5_preview.md": 2,
         }
         for relative, minimum_occurrences in historical_snapshots.items():
             with self.subTest(path=relative):
@@ -157,7 +158,7 @@ class VolatileFactsTests(unittest.TestCase):
                 '"ttl": "1h"',
             ),
             "13_advanced/13.1_claude5_preview.md": (
-                "Sonnet 4.6 / Sonnet 5 → Sonnet 5.5 迁移检查清单",
+                "迁移到 5.6 的检查清单",
                 "between_tools",
                 "约增加 30% token",
                 '`stop_reason: "refusal"`',
@@ -169,16 +170,16 @@ class VolatileFactsTests(unittest.TestCase):
             for marker in markers:
                 self.assertIn(marker, text, relative)
 
-    def test_current_selection_guidance_routes_new_projects_to_sonnet_5_5(self):
+    def test_current_selection_guidance_routes_new_projects_to_sonnet_5_6(self):
         intro = (ROOT / "01_intro" / "1.4_model_selection.md").read_text(encoding="utf-8")
         for marker in (
-            "新项目首评：Claude Sonnet 5.5",
+            "新项目首评：Claude Sonnet 5.6",
             "既有 Sonnet 4.6",
             "官方已取消原定 2026-09-01 上调至 $3/$15 的计划",
             "约增加 30% token",
-            '| **Claude Sonnet 5.5** | ~$3.6 |',
-            'MODEL_BALANCED = "claude-sonnet-5-5"',
-            'MODEL_SOTA = "claude-opus-5-5"',
+            '| **Claude Sonnet 5.6** | ~$3.6 |',
+            'MODEL_BALANCED = "claude-sonnet-5-6"',
+            'MODEL_SOTA = "claude-opus-5-6"',
         ):
             self.assertIn(marker, intro)
         for stale in (
@@ -189,24 +190,26 @@ class VolatileFactsTests(unittest.TestCase):
         ):
             self.assertNotIn(stale, intro)
 
-        comparison = (ROOT / "12_appendix" / "12.6_model_comparison.md").read_text(encoding="utf-8")
-        for marker in (
-            "新项目先评测 Claude Sonnet 5.5",
-            "既有 Sonnet 4.6 系统按迁移清单灰度升级",
-            "推荐：**Claude Sonnet 5.5**",
-            'model="claude-sonnet-5-5"',
-            "历史快照严格 2D Pareto 前沿",
-        ):
-            self.assertIn(marker, comparison)
-        for stale in (
-            "推荐：**Claude Sonnet 4.6**",
-            'model="claude-sonnet-4-6"',
-            '推荐：**Claude Sonnet 5**',
-            'model="claude-sonnet-5"',
-            "推荐: Claude Sonnet 4.6",
-            "推荐: Sonnet 4.6 + 少量 Opus 4.8",
-        ):
-            self.assertNotIn(stale, comparison)
+        for edition in ("", "en/"):
+            path = f"{edition}12_appendix/12.6_model_comparison.md"
+            comparison = (ROOT / path).read_text(encoding="utf-8")
+            with self.subTest(path=path):
+                for marker in (
+                    'model="claude-sonnet-5-6"',
+                    "https://platform.claude.com/docs/en/about-claude/pricing",
+                    "https://developers.openai.com/api/docs/pricing",
+                    "https://aistudio.google.com/docs/pricing",
+                ):
+                    self.assertIn(marker, comparison)
+                # Superseded models must not come back into the selection guide.
+                for stale in (
+                    r"Sonnet (?:4\.\d|5(?:\.5)?)(?![.\d])",
+                    r"claude-sonnet-(?:4-\d|5(?:-5)?)(?!-?\d)",
+                    r"Opus (?:4\.\d|5(?:\.5)?)(?![.\d])",
+                    r"GPT-5",
+                    r"Gemini [123]\b",
+                ):
+                    self.assertNotRegex(comparison, stale)
 
 
 class Sonnet46UsageContractTests(unittest.TestCase):

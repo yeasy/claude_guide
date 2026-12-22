@@ -110,7 +110,7 @@
 ## Part V: Advanced Capabilities
 
 * [Chapter 13: Advanced Capabilities: Emerging Claude Features and Context Engineering](13_advanced/README.md)
-  * [13.1 Claude 4.x Today and the Outlook for Claude 5](13_advanced/13.1_claude5_preview.md)
+  * [13.1 The Claude 5 Family: Current Models and Migration Evaluation](13_advanced/13.1_claude5_preview.md)
   * [13.2 A Practical Guide to Managing Long Conversations](13_advanced/13.2_infinite_chats.md)
   * [13.3 Context Engineering Overview: From Prompt Engineering to Context Engineering](13_advanced/13.3_context_engineering.md)
   * [13.4 Interpreting Model Internals: Progress in Anthropic’s Interpretability Research](13_advanced/13.4_model_interpretability.md)

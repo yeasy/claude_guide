@@ -110,7 +110,7 @@
 ## 第五部分：进阶能力
 
 * [第十三章 进阶能力：Claude 前沿特性与上下文工程](13_advanced/README.md)
-  * [13.1 Claude 4.x 现状与 Claude 5 展望](13_advanced/13.1_claude5_preview.md)
+  * [13.1 Claude 5 系列现状与迁移评估](13_advanced/13.1_claude5_preview.md)
   * [13.2 长对话管理实战指南](13_advanced/13.2_infinite_chats.md)
   * [13.3 Context Engineering 概览：从提示词工程到上下文工程](13_advanced/13.3_context_engineering.md)
   * [13.4 模型内部可解释性：Anthropic 的解释性研究进展](13_advanced/13.4_model_interpretability.md)

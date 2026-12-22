@@ -36,7 +36,7 @@ These case studies show how Claude fits into day-to-day work across an enterpris
 ### Next Chapter
 
 Enterprise applications must account for costs.
-GPT-5.5-pro and Claude Opus are highly capable but expensive. When an application makes 1 million calls a day, every cent spent on tokens adds up.
+Flagship models are highly capable but expensive. When an application makes 1 million calls a day, every cent spent on tokens adds up.
 Prompt caching, batch processing, and tiered model routing can make AI faster and less expensive. The goal is to cut the bill by an order of magnitude.
 
 [Chapter 10](../10_optimization/README.md) covers **Optimization & Tuning**.
