@@ -1,45 +1,19 @@
 # Chapter 3: Tools
 
-Tools let Claude request information and actions from external systems. An application can use these requests to query databases, run calculations, or send messages.
+On its own, Claude only generates text. It cannot look up live information, read private data, or change an external system. Tools fill that gap: you declare the functions that are available, Claude decides when to call them and with what arguments, and your application or Anthropic's hosted environment runs them.
 
----
+Models sometimes choose the wrong tool or pass bad arguments, and tools time out or fail. This chapter is about making that collaboration dependable. The first four sections cover tool definitions, the call loop, and orchestration. The last three deal with many calls, many tools, and strict output formats.
 
-## Why Use Tools?
+## Chapter Map
 
-Each tool addresses a limitation of the model when used on its own.
+- [3.1 Overview of Tools and How They Work](3.1_overview.md): who runs a tool, the steps in a call, and where cost and risk come from.
+- [3.2 Defining Tool Schemas](3.2_schema.md): how to write names, descriptions, and parameters, and how to divide work among tools.
+- [3.3 Handling Tool Calls and Returning Results](3.3_results.md): how to handle stop reasons, parallel calls, and failures, with a complete loop.
+- [3.4 Agent Orchestration Patterns and Complex Workflows](3.4_orchestration.md): sequential, parallel, routed, and planned execution, plus human approval for high-risk actions.
+- [3.5 Programmatic Tool Calling and Code Execution](3.5_programmatic.md): letting Claude call tools in bulk from code, so intermediate results stay out of the context.
+- [3.6 Tool Search](3.6_tool_search.md): loading definitions on demand once you have dozens or hundreds of tools.
+- [3.7 Structured Outputs](3.7_structured_outputs.md): making final responses and tool arguments conform to a JSON Schema.
 
-| Limitation | Solution |
-| ------- | ----------- |
-| Cannot access the internet | Call a search API |
-| Can make calculation errors | Use a calculator tool |
-| Cannot access databases | Use a database query tool |
-| Does not know the current time | Call a time API |
-| Cannot send messages | Call an email or messaging API |
+The examples require API access. If you use only claude.ai, you can connect tools through [MCP](../04_mcp/README.md).
 
----
-
-## Learning Objectives
-
-- [ ] Understand how tools work
-- [ ] Define tool schemas
-- [ ] Handle tool calls and return results
-- [ ] Orchestrate multiple tools
-- [ ] Identify when advanced tool features are useful
-
----
-
-## Chapter Guide
-
-| Section | Topic |
-| --------------------------- | ------------ |
-| [3.1](3.1_overview.md) | Tools and How They Work |
-| [3.2](3.2_schema.md) | Defining Tool Schemas |
-| [3.3](3.3_results.md) | Handling Tool Call Results |
-| [3.4](3.4_orchestration.md) | Orchestrating Multiple Tools and Complex Workflows |
-| [3.5](3.5_programmatic.md) | Advanced Features: Programmatic Tool Calling |
-| [3.6](3.6_tool_search.md) | Managing Large Tool Libraries with Tool Search |
-| [3.7](3.7_structured_outputs.md) | Structured Outputs: Ensuring Reliable Response Formats |
-
----
-
-> 💡 This chapter requires API access. If you use only the claude.ai web interface, you can get similar capabilities through [MCP](../04_mcp/README.md).
+➡️ [3.1 Overview of Tools and How They Work](3.1_overview.md)
