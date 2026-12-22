@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">The two stages of retrieval-augmented generation</title>
+<desc id="d">The offline stage builds the index: company documents and wikis are chunked, embedded, and written to a vector store. The online stage answers questions: relevant passages are retrieved from the vector store and filtered by the asker’s permissions, Claude answers from them, and the output is an answer with citations.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="340" fill="#FFFFFF"/>
+<rect x="10" y="10" width="436" height="132" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="26" y="36" fill="#525252">Offline: build the index</text>
+<rect x="26" y="62" width="124" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="88" y="83" text-anchor="middle">Company</text>
+<text x="88" y="101" text-anchor="middle">docs, wikis</text>
+<rect x="174" y="62" width="64" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="206" y="92" text-anchor="middle">Chunk</text>
+<rect x="262" y="62" width="64" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="294" y="92" text-anchor="middle">Embed</text>
+<path d="M350 60A40 8 0 0 1 430 60V116A40 8 0 0 1 350 116Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<path d="M350 60A40 8 0 0 0 430 60" fill="none" stroke="#A8A8A8" stroke-width="1"/>
+<text x="390" y="98" font-weight="600" text-anchor="middle"></text>
+<text x="390" y="89" text-anchor="middle">Vector</text>
+<text x="390" y="107" text-anchor="middle">store</text>
+<path d="M151 87L173 87" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M239 87L261 87" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M327 87L349 87" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="10" y="194" width="700" height="136" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="26" y="220" fill="#525252">Online: answer a question</text>
+<rect x="26" y="249" width="110" height="50" rx="25" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="81" y="279" text-anchor="middle">User question</text>
+<rect x="315" y="236" width="150" height="76" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="390" y="259" font-weight="600" text-anchor="middle">Retrieve passages</text>
+<text x="390" y="279" font-size="13" text-anchor="middle">filtered by the</text>
+<text x="390" y="299" font-size="13" text-anchor="middle">asker’s permissions</text>
+<rect x="488" y="236" width="96" height="76" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="536" y="259" font-weight="600" text-anchor="middle">Claude</text>
+<text x="536" y="279" font-size="13" text-anchor="middle">answers from</text>
+<text x="536" y="299" font-size="13" text-anchor="middle">the passages</text>
+<rect x="608" y="249" width="90" height="50" rx="25" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="653" y="269" text-anchor="middle">Answer with</text>
+<text x="653" y="289" text-anchor="middle">citations</text>
+<path d="M137 274L313 274" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M467 274L487 274" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M585 274L607 274" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M390 125L390 234" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+</svg>

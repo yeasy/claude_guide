@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" width="720" height="452" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">Three layers of agent memory</title>
+<desc id="d">The user talks to the agent. The agent directly uses working memory, which is the context window. It holds the current conversation, tool results, and intermediate state, has limited capacity, and ends with the session. Outside the context there are two kinds of long-term memory. Episodic memory keeps past conversations, decisions, and how they were handled, in transcripts and memory files. The agent retrieves only the relevant parts on demand. Semantic memory keeps procedures, product manuals, and business data in document stores and databases. The business maintains it, and the agent usually only reads it.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="452" fill="#FFFFFF"/>
+<rect x="60" y="14" width="110" height="44" rx="22" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="115" y="41" text-anchor="middle">User</text>
+<rect x="290" y="14" width="140" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="41" font-weight="600" text-anchor="middle">Agent</text>
+<path d="M171 36L289 36" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M360 59L360 103" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="372" y="86" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">uses directly</text>
+<rect x="10" y="104" width="700" height="112" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="28" y="130" font-weight="600">Working memory</text>
+<text x="150" y="130" font-size="13" fill="#525252">Context window</text>
+<text x="692" y="130" font-size="13" text-anchor="end" fill="#525252">Limited capacity, ends with the session</text>
+<rect x="28" y="148" width="214" height="48" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="135" y="177" text-anchor="middle">Current conversation</text>
+<rect x="253" y="148" width="214" height="48" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="177" text-anchor="middle">Tool results</text>
+<rect x="478" y="148" width="214" height="48" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="585" y="177" text-anchor="middle">Intermediate state</text>
+<rect x="10" y="284" width="340" height="156" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="28" y="310" font-weight="600">Episodic memory</text>
+<text x="28" y="332" font-size="13" fill="#525252">Past conversations and decisions</text>
+<path d="M28 354A73 8 0 0 1 174 354V392A73 8 0 0 1 28 392Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<path d="M28 354A73 8 0 0 0 174 354" fill="none" stroke="#A8A8A8" stroke-width="1"/>
+<text x="101" y="383" font-weight="600" text-anchor="middle"></text>
+<text x="101" y="383" text-anchor="middle">Transcripts</text>
+<path d="M186 354A73 8 0 0 1 332 354V392A73 8 0 0 1 186 392Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<path d="M186 354A73 8 0 0 0 332 354" fill="none" stroke="#A8A8A8" stroke-width="1"/>
+<text x="259" y="383" font-weight="600" text-anchor="middle"></text>
+<text x="259" y="383" text-anchor="middle">Memory files</text>
+<text x="28" y="424" font-size="13" fill="#525252">Fetch only the relevant parts</text>
+<rect x="370" y="284" width="340" height="156" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="388" y="310" font-weight="600">Semantic memory</text>
+<text x="388" y="332" font-size="13" fill="#525252">Procedures, manuals, business data</text>
+<path d="M388 354A73 8 0 0 1 534 354V392A73 8 0 0 1 388 392Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<path d="M388 354A73 8 0 0 0 534 354" fill="none" stroke="#A8A8A8" stroke-width="1"/>
+<text x="461" y="383" font-weight="600" text-anchor="middle"></text>
+<text x="461" y="383" text-anchor="middle">Document stores</text>
+<path d="M546 354A73 8 0 0 1 692 354V392A73 8 0 0 1 546 392Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<path d="M546 354A73 8 0 0 0 692 354" fill="none" stroke="#A8A8A8" stroke-width="1"/>
+<text x="619" y="383" font-weight="600" text-anchor="middle"></text>
+<text x="619" y="383" text-anchor="middle">Databases</text>
+<text x="388" y="424" font-size="13" fill="#525252">Maintained by the business</text>
+<path d="M120 217L120 283" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="112" y="254" font-size="12.5" text-anchor="end" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">write</text>
+<path d="M200 283L200 217" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="208" y="254" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">retrieve on demand</text>
+<path d="M540 283L540 217" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="548" y="237" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">retrieve,</text>
+<text x="548" y="254" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">usually read-only</text>
+</svg>

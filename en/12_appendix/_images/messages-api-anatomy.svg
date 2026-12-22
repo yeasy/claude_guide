@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">The parts of one Messages API call</title>
+<desc id="d">The request goes to POST /v1/messages. The required fields are model, max_tokens, and messages. The optional fields are system, tools, and stream. Messages are made of content blocks: text, image, and tool_result. A content block in system or messages can carry cache_control, which caches the prefix up to that block. The response contains stop_reason and content, and the content holds text and tool_use blocks. The application runs the tool that tool_use asks for and puts the result in the next request as a tool_result.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="440" fill="#FFFFFF"/>
+<rect x="10" y="10" width="470" height="370" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="26" y="36" font-weight="600">Request</text>
+<text x="464" y="36" font-size="12.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace" text-anchor="end" fill="#525252">POST /v1/messages</text>
+<text x="26" y="62" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace" font-weight="600">model</text>
+<text x="118" y="62" font-size="12.5" fill="#161616">required</text>
+<text x="182" y="62" font-size="12.5">Model ID</text>
+<path d="M26 73H464" stroke="#DDE1E6"/>
+<text x="26" y="92" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace" font-weight="600">max_tokens</text>
+<text x="118" y="92" font-size="12.5" fill="#161616">required</text>
+<text x="182" y="92" font-size="12.5">Most tokens to generate, thinking included</text>
+<path d="M26 103H464" stroke="#DDE1E6"/>
+<text x="26" y="122" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace">system</text>
+<text x="118" y="122" font-size="12.5" fill="#525252">optional</text>
+<text x="182" y="122" font-size="12.5">System prompt</text>
+<path d="M26 133H464" stroke="#DDE1E6"/>
+<text x="26" y="152" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace">tools</text>
+<text x="118" y="152" font-size="12.5" fill="#525252">optional</text>
+<text x="182" y="152" font-size="12.5">Tool names and schemas, see 12.1.3</text>
+<path d="M26 163H464" stroke="#DDE1E6"/>
+<text x="26" y="182" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace">stream</text>
+<text x="118" y="182" font-size="12.5" fill="#525252">optional</text>
+<text x="182" y="182" font-size="12.5">Return output as generated, see 12.1.2</text>
+<path d="M26 193H464" stroke="#DDE1E6"/>
+<text x="26" y="212" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace" font-weight="600">messages</text>
+<text x="118" y="212" font-size="12.5" fill="#161616">required</text>
+<text x="182" y="212" font-size="12.5">Conversation, made of content blocks</text>
+<rect x="26" y="226" width="438" height="86" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<rect x="40" y="240" width="132" height="58" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="106" y="264" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace" font-weight="600" text-anchor="middle">text</text>
+<text x="106" y="284" font-size="12.5" text-anchor="middle">Text</text>
+<rect x="179" y="240" width="132" height="58" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="245" y="264" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace" font-weight="600" text-anchor="middle">image</text>
+<text x="245" y="284" font-size="12.5" text-anchor="middle">Image, see 12.1.4</text>
+<rect x="318" y="240" width="132" height="58" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="384" y="264" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace" font-weight="600" text-anchor="middle">tool_result</text>
+<text x="384" y="284" font-size="12.5" text-anchor="middle">Tool result</text>
+<text x="26" y="341" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace">cache_control</text>
+<text x="144" y="341" font-size="12.5">On a content block in system or messages</text>
+<text x="144" y="361" font-size="12.5">Caches the prefix up to that block, see 12.1.5</text>
+<rect x="546" y="10" width="164" height="370" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="562" y="36" font-weight="600">Response</text>
+<rect x="562" y="54" width="132" height="72" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="628" y="78" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace" font-weight="600" text-anchor="middle">stop_reason</text>
+<text x="628" y="98" font-size="12.5" text-anchor="middle">Why it stopped.</text>
+<text x="628" y="115" font-size="12.5" text-anchor="middle">Check it first</text>
+<rect x="562" y="142" width="132" height="222" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="628" y="166" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace" font-weight="600" text-anchor="middle">content</text>
+<text x="628" y="186" font-size="12.5" text-anchor="middle">Reply, made of</text>
+<text x="628" y="203" font-size="12.5" text-anchor="middle">content blocks</text>
+<rect x="574" y="226" width="108" height="58" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="628" y="250" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace" font-weight="600" text-anchor="middle">text</text>
+<text x="628" y="270" font-size="12.5" text-anchor="middle">Reply text</text>
+<rect x="574" y="298" width="108" height="58" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="628" y="322" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace" font-weight="600" text-anchor="middle">tool_use</text>
+<text x="628" y="342" font-size="12.5" text-anchor="middle">Tool call</text>
+<path d="M481 90L545 90" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M628 357L628 402Q628 410 620 410L433 410Q425 410 425 402L425 299" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="500" y="430" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">The application runs the tool and sends the result in the next request</text>
+</svg>

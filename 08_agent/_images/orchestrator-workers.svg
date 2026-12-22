@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 386" width="720" height="386" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">层级模式中的分工与信息流</title>
+<desc id="d">用户把任务交给协调者，协调者拆解后分配给三个执行者：编码智能体写代码，审查智能体审查，文档智能体写文档。执行者把代码、报告等大块产物写入文件，只向协调者返回结论和文件路径。协调者汇总后把最终结果交给用户。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="386" fill="#FFFFFF"/>
+<rect x="14" y="30" width="96" height="44" rx="22" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="62" y="57" text-anchor="middle">用户</text>
+<rect x="260" y="20" width="200" height="64" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="360" y="47" font-weight="600" text-anchor="middle">协调者</text>
+<text x="360" y="67" font-size="13" text-anchor="middle">拆解任务，汇总结果</text>
+<path d="M111 42L258 42" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M259 64L111 64" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="185.5" y="36" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">任务</text>
+<text x="185.5" y="81" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">最终结果</text>
+<rect x="30" y="204" width="180" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="120" y="232" font-weight="600" text-anchor="middle">编码智能体</text>
+<path d="M120 251L120 307" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="128" y="284" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">写入产物</text>
+<rect x="270" y="204" width="180" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="232" font-weight="600" text-anchor="middle">审查智能体</text>
+<path d="M360 251L360 307" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="368" y="284" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">写入产物</text>
+<rect x="510" y="204" width="180" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="600" y="232" font-weight="600" text-anchor="middle">文档智能体</text>
+<path d="M600 251L600 307" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="608" y="284" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">写入产物</text>
+<path d="M290 85L290 108Q290 116 282 116L108 116Q100 116 100 124L100 203" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M140 203L140 146Q140 138 148 138L308 138Q316 138 316 130L316 86" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M350 85L350 203" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M370 203L370 86" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M430 85L430 108Q430 116 438 116L612 116Q620 116 620 124L620 203" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M580 203L580 146Q580 138 572 138L412 138Q404 138 404 130L404 86" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="92" y="180" font-size="12.5" text-anchor="end" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">分配：写代码</text>
+<text x="148" y="163" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">结论与</text>
+<text x="148" y="180" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">文件路径</text>
+<text x="342" y="180" font-size="12.5" text-anchor="end" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">分配：审查</text>
+<text x="378" y="163" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">结论与</text>
+<text x="378" y="180" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">文件路径</text>
+<text x="628" y="180" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">分配：写文档</text>
+<text x="572" y="163" font-size="12.5" text-anchor="end" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">结论与</text>
+<text x="572" y="180" font-size="12.5" text-anchor="end" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">文件路径</text>
+<rect x="30" y="308" width="660" height="62" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="334" font-weight="600" text-anchor="middle">文件</text>
+<text x="360" y="354" font-size="13" text-anchor="middle">代码、报告等大块产物</text>
+</svg>

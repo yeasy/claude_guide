@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" width="720" height="356" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">三类护栏的位置与未通过时的去向</title>
+<desc id="d">用户输入先经过输入护栏的审核与脱敏，再送给 Claude。Claude 的输出经过输出护栏的内容审核与格式校验后返回用户。Claude 请求调用工具时，由行为护栏检查权限并在需要时请人审核，通过后才执行工具，工具结果再经过输入护栏检查后送回 Claude。任何一处检查没有明确通过都会被拦截，超时、异常、拒答和截断都不算通过。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="356" fill="#FFFFFF"/>
+<rect x="134" y="12" width="476" height="56" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="372" y="35" font-weight="600" text-anchor="middle">拦截</text>
+<text x="372" y="55" font-size="13" text-anchor="middle">超时、异常、拒答、截断都不算通过</text>
+<rect x="8" y="146" width="90" height="44" rx="22" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="53" y="173" text-anchor="middle">用户输入</text>
+<rect x="134" y="136" width="142" height="64" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="205" y="163" font-weight="600" text-anchor="middle">输入护栏</text>
+<text x="205" y="183" font-size="13" text-anchor="middle">审核、脱敏</text>
+<rect x="322" y="144" width="100" height="48" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="173" font-weight="600" text-anchor="middle">Claude</text>
+<rect x="468" y="136" width="142" height="64" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="539" y="163" font-weight="600" text-anchor="middle">输出护栏</text>
+<text x="539" y="183" font-size="13" text-anchor="middle">内容审核、格式校验</text>
+<rect x="630" y="146" width="84" height="44" rx="22" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="672" y="173" text-anchor="middle">返回用户</text>
+<path d="M99 168L133 168" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M277 168L321 168" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M423 168L467 168" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M611 168L629 168" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M205 135L205 69" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<text x="213" y="107" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">未通过</text>
+<path d="M539 135L539 69" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<text x="547" y="107" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">未通过</text>
+<path d="M372 193L372 275" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="380" y="240" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">请求调用工具</text>
+<rect x="316" y="276" width="146" height="64" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="389" y="303" font-weight="600" text-anchor="middle">行为护栏</text>
+<text x="389" y="323" font-size="13" text-anchor="middle">权限、人工审核</text>
+<rect x="158" y="286" width="94" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="205" y="313" font-weight="600" text-anchor="middle">执行工具</text>
+<path d="M315 308L253 308" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="284.5" y="301" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">通过</text>
+<path d="M205 285L205 201" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="197" y="229" font-size="12.5" text-anchor="end" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">工具结果</text>
+<text x="197" y="246" font-size="12.5" text-anchor="end" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">同样要检查</text>
+<rect x="540" y="286" width="96" height="44" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="588" y="313" font-weight="600" text-anchor="middle">不执行</text>
+<path d="M463 308L539 308" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<text x="500" y="301" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">未通过</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 366" width="720" height="366" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">What is stored and what is sent to the model</title>
+<desc id="d">The application stores two things: the checkpoint, which holds decisions and current state, and the full log, which is append only. Each request sends four parts: the checkpoint, every time; numbered excerpts retrieved from the full log for the current question; the recent turns, taken verbatim from the full log; and the current question. Once Claude returns a complete answer, the question and the answer are appended to the full log together.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="366" fill="#FFFFFF"/>
+<rect x="10" y="10" width="216" height="308" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="118" y="36" text-anchor="middle" fill="#525252">Stored: application side</text>
+<rect x="28" y="50" width="180" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="118" y="73" font-weight="600" text-anchor="middle">Checkpoint</text>
+<text x="118" y="93" font-size="13" text-anchor="middle">Decisions, current state</text>
+<path d="M28 158A90 8 0 0 1 208 158V288A90 8 0 0 1 28 288Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<path d="M28 158A90 8 0 0 0 208 158" fill="none" stroke="#A8A8A8" stroke-width="1"/>
+<text x="118" y="233" font-weight="600" text-anchor="middle"></text>
+<text x="118" y="223" font-weight="600" text-anchor="middle">Full log</text>
+<text x="118" y="243" font-size="13" text-anchor="middle">Append only</text>
+<rect x="356" y="10" width="212" height="308" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="462" y="36" text-anchor="middle" fill="#525252">Sent: this request</text>
+<rect x="374" y="50" width="176" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="462" y="83" font-weight="600" text-anchor="middle">Checkpoint</text>
+<rect x="374" y="122" width="176" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="462" y="145" font-weight="600" text-anchor="middle">Retrieved excerpts</text>
+<text x="462" y="165" font-size="13" text-anchor="middle">Numbered for tracing</text>
+<rect x="374" y="194" width="176" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="462" y="217" font-weight="600" text-anchor="middle">Recent turns</text>
+<text x="462" y="237" font-size="13" text-anchor="middle">Verbatim</text>
+<rect x="374" y="266" width="176" height="38" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="462" y="290" font-weight="600" text-anchor="middle">Current question</text>
+<path d="M209 78L373 78" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M209 180L232 180Q240 180 240 172L240 158Q240 150 248 150L373 150" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M209 222L373 222" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="291" y="71" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">every time</text>
+<text x="306" y="126" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">retrieved for</text>
+<text x="306" y="143" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">this question</text>
+<text x="291" y="215" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">taken as is</text>
+<rect x="618" y="132" width="92" height="64" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="664" y="169" font-weight="600" text-anchor="middle">Claude</text>
+<path d="M569 164L617 164" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M664 197L664 332Q664 340 656 340L126 340Q118 340 118 332L118 298" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="391" y="358" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">After a complete answer, append the question and answer together</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 304" width="720" height="304" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">How the Agent SDK runs</title>
+<desc id="d">In the application process, the application handles orchestration, acceptance, and retries, and calls query() in the Agent SDK. The SDK starts a claude subprocess and passes the messages it sends back to the application one by one. The claude subprocess handles the execution loop, permissions, and context compaction. It calls the model through the Claude API, runs tools, and reaches MCP servers.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="304" fill="#FFFFFF"/>
+<rect x="10" y="14" width="238" height="276" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="129" y="38" font-weight="600" text-anchor="middle">Application process</text>
+<rect x="26" y="54" width="206" height="64" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="129" y="81" font-weight="600" text-anchor="middle">Application</text>
+<text x="129" y="101" font-size="13" text-anchor="middle">Orchestration, checks, retries</text>
+<rect x="26" y="210" width="206" height="64" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="129" y="237" font-weight="600" text-anchor="middle">Agent SDK</text>
+<text x="129" y="257" font-size="13" text-anchor="middle">query()</text>
+<path d="M90 119L90 208" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M130 209L130 119" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="82" y="169" font-size="12.5" text-anchor="end" fill="#393939" stroke="#F7F8FA" stroke-width="5" stroke-linejoin="round" paint-order="stroke">call</text>
+<text x="138" y="152" font-size="12.5" fill="#393939" stroke="#F7F8FA" stroke-width="5" stroke-linejoin="round" paint-order="stroke">streamed</text>
+<text x="138" y="169" font-size="12.5" fill="#393939" stroke="#F7F8FA" stroke-width="5" stroke-linejoin="round" paint-order="stroke">messages</text>
+<rect x="344" y="14" width="170" height="276" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="429" y="38" font-weight="600" text-anchor="middle">claude subprocess</text>
+<rect x="360" y="54" width="138" height="64" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="429" y="91" text-anchor="middle">Execution loop</text>
+<rect x="360" y="132" width="138" height="64" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="429" y="169" text-anchor="middle">Permissions</text>
+<rect x="360" y="210" width="138" height="64" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="429" y="247" text-anchor="middle">Compaction</text>
+<path d="M234 230L343 230" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M343 256L234 256" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="296" y="223" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">start</text>
+<text x="296" y="273" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">messages</text>
+<rect x="604" y="54" width="106" height="64" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="657" y="91" font-weight="600" text-anchor="middle">Claude API</text>
+<rect x="604" y="210" width="106" height="64" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="657" y="247" font-weight="600" text-anchor="middle"></text>
+<text x="657" y="238" font-weight="600" text-anchor="middle">Tools and</text>
+<text x="657" y="258" font-weight="600" text-anchor="middle">MCP servers</text>
+<path d="M515 86L603 86" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M515 242L603 242" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="559" y="79" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">call model</text>
+<text x="559" y="235" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">run</text>
+</svg>
