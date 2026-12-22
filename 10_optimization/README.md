@@ -1,38 +1,16 @@
 # 第十章 成本优化与性能调优
 
-本章介绍生产应用的成本管理与性能调优。
+一次请求的费用取决于三件事：送进去多少 Token，其中多少能从缓存读取，交给哪一档模型。本章先讲计费，再依次讲缓存、上下文长度和模型路由。
 
-```mermaid
-graph TD
-    classDef s1 fill:#E65100,stroke:#333,stroke-width:2px,color:white,font-weight:bold
-    classDef s2 fill:#1565C0,stroke:#333,stroke-width:2px,color:white,font-weight:bold
-    classDef s3 fill:#2E7D32,stroke:#333,stroke-width:2px,color:white,font-weight:bold
-    classDef s4 fill:#7B1FA2,stroke:#333,stroke-width:2px,color:white,font-weight:bold
-    classDef center fill:#FFF3E0,stroke:#E65100,stroke-width:3px,color:#333,font-weight:bold
+判断一项优化是否划算，要看完成一件任务的总费用，而不是单次请求的价格。降价换来的重试、升级和人工返工，都要算进去。
 
-    C["💰 Cost Optimization<br/>Strategies"]:::center
-    C --> T["1⃣ Token Pricing<br/>Input/Output<br/>per-token billing"]:::s1
-    C --> P["2⃣ Prompt Caching<br/>Cache static context<br/>Lower repeated-input cost"]:::s2
-    C --> W["3⃣ Context Window<br/>Manage token budget<br/>Summarize + Trim"]:::s3
-    C --> M["4⃣ Model Selection<br/>Haiku < Sonnet < Opus<br/>Right model for task"]:::s4
-```
+## 章节地图
+
+- [10.1 Token 计费原理与成本模型](10.1_pricing.md)：费用由哪些 Token 构成，思考、拒答和重试怎样计入，何时使用批处理。
+- [10.2 提示词缓存](10.2_caching.md)：断点放在哪里，什么会使缓存失效，复用几次才回本。
+- [10.3 上下文窗口管理](10.3_context_mgmt.md)：上下文变长之后先做什么，压缩前后各要注意什么。
+- [10.4 模型选择与路由策略](10.4_selection.md)：按任务分流，失败后升级，以及升级率多高时不如直接用强模型。
 
 ---
 
-## 本章重点
-
-- Token 计费原理
-- Prompt Caching 提示缓存
-- 上下文窗口管理
-- 模型选择与成本权衡
-
----
-
-## 章节导航
-
-| 章节 | 主题 |
-|------|------|
-| [10.1](10.1_pricing.md) | Token 计费原理 |
-| [10.2](10.2_caching.md) | Prompt Caching 提示缓存 |
-| [10.3](10.3_context_mgmt.md) | 上下文窗口管理 |
-| [10.4](10.4_selection.md) | 模型选择与成本权衡 |
+➡️ [10.1 Token 计费原理与成本模型](10.1_pricing.md)

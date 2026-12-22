@@ -1,40 +1,14 @@
 ## Chapter Summary
 
-This chapter examined how training, application design, and operational safeguards contribute to reliable AI systems.
+**Safety training only lowers risk. Rules that must hold have to be enforced by application code, and a failed check must always block.**
 
-### Key Concepts
+- **Constitutional AI (11.1)**: The principles are written as public text, which the model uses to judge and revise its own responses. This explains why Claude behaves as it does but does not guarantee it every time.
+- **Guardrails (11.2)**: Check input, output, and actions separately. Refusals, truncation, and exceptions do not count as a pass, and human approval must be bound to exact arguments.
+- **Data and privacy (11.3)**: Data under commercial terms is not used for training by default, but it is retained for a time. Zero data retention covers only some features and models, so check each one.
+- **Responsible applications (11.4)**: Test for bias with counterfactuals, tell users they are dealing with AI, and have a qualified person review decisions that affect people's rights.
+- **Adversarial attacks (11.5)**: Assume that an injection will eventually succeed, and contain the damage by limiting permissions and outbound channels.
+- **Compliance and auditing (11.6)**: Do not send identifying information you do not need. Pseudonymized data is still personal data. Logs must show who approved what.
 
-#### Constitutional AI
+The next chapter covers the new capabilities of current models, along with managing long conversations and context.
 
-*   **Built-in constraints**: Claude’s training draws on both human feedback and an explicit set of values (a constitution).
-*   As a result, Claude takes a more **principled** approach to sensitive topics instead of simply trying to please users.
-
-#### Guardrail Engineering
-
-*   Do not expose users directly to a model without safeguards.
-*   **Input Guardrails**: Block prompt injection and intercept PII.
-*   **Output Guardrails**: Filter out harmful content and malformed output.
-*   **HITL**: Require human confirmation for critical operations.
-
-#### Data Privacy
-
-*   **API != Training**: Commercial API data is not used for training.
-*   **Zero Retention**: For the most stringent security requirements, use zero data retention, but verify coverage for each feature and model.
-*   **Local Anonymization**: Mask sensitive data before it leaves the local environment.
-
-#### Responsible AI
-
-*   **Augmentation**: AI is the copilot. The human is the captain.
-*   **Bias Check**: Watch for potential model bias and use counterfactual testing to verify it.
-
-### Summary
-
-Safety and ethics are fundamental to AI engineering. Building responsible AI applications requires a solid understanding of these principles.
-
-The next part covers advanced capabilities, including Claude’s latest features and context engineering.
-
-➡️ [Chapter 13: Advanced Capabilities](../13_advanced/README.md)
-
----
-
-> 📝 **Found an error or have a suggestion?** Please submit an [Issue](https://github.com/yeasy/claude_guide/issues) or [PR](https://github.com/yeasy/claude_guide/pulls).
+➡️ [Chapter 13: Advanced Capabilities: Emerging Claude Features and Context Engineering](../13_advanced/README.md)
