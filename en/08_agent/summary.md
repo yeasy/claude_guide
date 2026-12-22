@@ -1,40 +1,15 @@
 ## Chapter Summary
 
-Agent engineering extends a conversational model into a system that can plan, act, and check its work independently.
+**Orchestrate tasks with code when the steps can be written down, and use an agent only when they cannot be predicted. Either way, set acceptance criteria, permission boundaries, and stopping conditions.**
 
-### Key Concepts
+- **Agents and workflows (8.1)**: Workflows follow predefined code paths; in an agent, the model decides the next step. Start with the simplest solution and add autonomy only when needed.
+- **Design patterns (8.2)**: Use ReAct when the environment is uncertain, and plan first when the steps are fairly stable. Reflection needs tests or criteria to work from. Long tasks carry over between sessions through a feature list, a progress log, and end-to-end tests.
+- **Context and memory (8.3)**: Keep only what is needed now in the window, store the rest outside, and fetch it on demand. With the memory tool, the application must validate every path.
+- **Extended thinking (8.4)**: Current models decide when to think, and `effort` adjusts how much. When you return tool results, send thinking blocks back unchanged.
+- **Multi-agent collaboration (8.5)**: Split a task only when subtasks are independent and the information exceeds one window. Hand off work through a structured contract, and limit the number of revisions.
+- **Agent SDK (8.6)**: The end of the message stream does not mean success. The application must decide whether a result is usable, whether a retry is safe, and whether spending is over the limit.
+- **Managed Agents (8.7)**: The default hosted option removes the work of running the loop and sandboxes. The API is still in beta, though, and session records are stored at Anthropic, so it does not suit workloads that require zero data retention or HIPAA coverage.
 
-#### Components of an Agent
+The next chapter uses several enterprise scenarios to show how these practices fit together.
 
-*   **Brain (LLM)**: The central decision maker. For new projects, start by evaluating Claude Sonnet 5.6. For existing Sonnet 4.6, Sonnet 5, and Sonnet 5.5 workloads, follow the migration checklist and roll out upgrades gradually.
-*   **Planning (ReAct/Plan-Solve)**: Determines whether the agent decides one step at a time or plans ahead before acting.
-*   **Memory (RAG/VectorDB)**: Gives the agent long-term memory beyond the limits of its context window.
-*   **Action (MCP)**: Lets the agent interact with the outside world.
-
-#### Dual-System Thinking
-
-*   **System 1 (LLM)**: Fast, intuitive responses.
-*   **System 2 (Running Code/Extended Thinking)**: Slower, logical verification.
-*   Future agents will inevitably combine both systems, using System 1 to generate proposals quickly and System 2 to review them rigorously.
-
-#### Multiagent Collaboration
-
-*   **Multi-Agent Systems**: Agents specialize in different tasks. Three simple prompts for a Coder, Reviewer, and Writer are preferable to one elaborate prompt that tries to do everything.
-*   **Orchestration**: Both hierarchical and handoff-based orchestration depend on clear rules for **sharing state** and **defining boundaries**.
-
-### Developer Checklist
-
-- [ ] **Pattern selection**: Is my task exploratory (use ReAct), or does it have a clear path to completion (use Plan-and-Solve)?
-- [ ] **Memory design**: Does my agent really need to remember what happened three days ago? If so, have I configured a vector database?
-- [ ] **Infinite loop prevention**: Have I set a maximum iteration count, such as forcing termination after more than 10 rounds of back-and-forth?
-- [ ] **Cost monitoring**: When enabling Extended Thinking or multiple agents, have I calculated the token cost per task?
-
-### Next Chapter
-
-The next chapter examines several real-world **enterprise application case studies** to show how these agent architectures improve productivity in practice.
-
-➡️ [Enterprise Application Case Studies](../09_practical/README.md)
-
----
-
-> 📝 **Found an error or have a suggestion?** Please submit an [Issue](https://github.com/yeasy/claude_guide/issues) or a [PR](https://github.com/yeasy/claude_guide/pulls).
+➡️ [Chapter 9: Enterprise Application Case Studies](../09_practical/README.md)

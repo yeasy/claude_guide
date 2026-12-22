@@ -1,42 +1,17 @@
-# 第八章 Agent 架构设计
+# 第八章 智能体架构设计
 
-AI Agent 是指能够自主完成复杂任务的系统。本章介绍如何基于 Claude 构建 Agent。
+步骤能预先写定的任务，用代码编排即可；步骤无法预知时，才让模型决定下一步。智能体（Agent）就是后一种做法：模型在循环中调用工具、读取结果、判断是否继续，直到完成任务或触及上限。
 
----
+自主程度越高，成本越高，出错的影响也越大。本章先讲单个智能体的设计模式、记忆和思考，再讲多个智能体怎样分工，最后比较两种落地方式：用 Agent SDK 自行运行，或交给 Managed Agents 托管运行。
 
-## 什么是 AI Agent？
+## 章节地图
 
-Agent = LLM + 工具 + 记忆 + 规划
+- [8.1 Claude 智能体概述](8.1_intro.md)：智能体与聊天机器人、工作流的区别，以及构建前要考虑什么
+- [8.2 智能体设计模式](8.2_patterns.md)：ReAct、先规划后执行、反思、路由，以及长任务的 Harness
+- [8.3 上下文管理与记忆](8.3_memory.md)：哪些信息留在上下文，哪些写到外部，怎样安全地存取
+- [8.4 扩展思考](8.4_extended_thinking.md)：各型号的思考模式、思考块的回传规则和成本
+- [8.5 多智能体协作](8.5_collaboration.md)：协作模式、通信契约、LangGraph 示例和 Claude Code 的子智能体
+- [8.6 Agent SDK 深度指南](8.6_agent_sdk_deep_dive.md)：可测试的合同审阅程序，涵盖权限、重试、成本和批量恢复
+- [8.7 Managed Agents](8.7_managed_agents.md)：托管运行环境的能力、边界和选型
 
-一个 Agent 能够：
-- 理解复杂任务
-- 制定执行计划
-- 调用工具完成子任务
-- 根据结果调整策略
-
----
-
-## 本章学习目标
-
-- [ ] 理解 Agent 的核心概念
-- [ ] 掌握常见设计模式
-- [ ] 实现上下文和记忆管理
-- [ ] 了解多 Agent 协作
-
----
-
-## 章节导航
-
-| 章节 | 主题 |
-|------|------|
-| [8.1](8.1_intro.md) | 什么是 AI Agent |
-| [8.2](8.2_patterns.md) | Agent 设计模式 |
-| [8.3](8.3_memory.md) | 上下文管理与记忆 |
-| [8.4](8.4_extended_thinking.md) | Extended Thinking 扩展思考 |
-| [8.5](8.5_collaboration.md) | 多 Agent 协作 |
-| [8.6](8.6_agent_sdk_deep_dive.md) | Agent SDK 深度指南 |
-| [8.7](8.7_managed_agents.md) | Managed Agents 全托管平台 |
-
----
-
-> 💡 **延伸阅读**：如需深入了解智能体架构与多智能体协作，请参阅[《智能体 AI 权威指南》](https://baohua.ai/books/agentic_ai_guide/)。
+➡️ [8.1 Claude 智能体概述](8.1_intro.md)
