@@ -122,6 +122,7 @@ class PromptAndToolTests(BookSnippetTests):
             self.assertEqual([item["tool_use_id"] for item in results["content"]], ["a", "b", "c", "d"])
             self.assertEqual([item.get("is_error", False) for item in results["content"]],
                              [False, True, True, True])
+            self.assertIn("get_weather", results["content"][2]["content"])  # names the tools that exist
             self.assertEqual(create.await_args.kwargs["container"], "box")
 
             paused, create = ask(reply(None, "pause_turn"), reply("resumed"))
@@ -198,6 +199,7 @@ class SkillScriptTests(BookSnippetTests):
             ("date,item\n2026-01-01,taxi\n", 1, None, 1),
             ("date,item,amount\n2026-01-01,taxi,-5\n2026-01-02,bus,2\n2026-01-03,tip,abc\n", 1, None, 2),
             ("date,item,amount\n", 1, None, 1),
+            ("date,item,amount\n2026-01-05,hotel,1,200.00\n", 1, None, 1),
         )
         for edition in EDITIONS:
             script = next(b for b in blocks(edition, "06_skills/6.4_custom.md") if "DictReader" in b)
@@ -439,6 +441,7 @@ class CostAndSafetyTests(BookSnippetTests):
                 self.assertIn(f"[{kind}_", masked)
                 self.assertEqual(box.mask(text), masked)
                 self.assertEqual(box.restore(masked), text)
+            self.assertNotIn("138", box.mask("0086 13800138000，008613800138000"))
             for number in ("138001380001234", "99913800138000"):
                 self.assertEqual(box.mask(number), number)
 
