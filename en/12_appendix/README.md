@@ -1,22 +1,16 @@
 # Appendices
 
-These appendices provide reference material, answers to common questions, and a glossary for developers working with Claude.
+The appendices are for looking things up, not for reading straight through. Models, prices, and API behavior change fastest, so they are all recorded in Appendix G. If another chapter disagrees with it, trust Appendix G and the official pages it links to.
 
----
+## Chapter Map
 
-## Appendix Guide
-
-| Appendix | Contents |
+| Appendix | When to use it |
 |------|------|
-| [Appendix A](12.1_api_ref.md) | API Quick Reference |
-| [Appendix B](12.2_faq.md) | Frequently Asked Questions (FAQ) |
-| [Appendix C](12.3_glossary.md) | Glossary |
-| [Appendix D](12.4_resources.md) | Recommended Resources |
-| [Appendix E](12.5_pricing.md) | Claude Pricing and Cost Reference |
-| [Appendix F](12.6_model_comparison.md) | Claude Compared with Competing Models |
-| [Appendix G](12.7_volatile_facts.md) | Verification Checklist for Rapidly Changing Facts |
-| [Appendix H](12.8_version_migration.md) | Claude Version and Migration History |
-
----
-
-Refer to these appendices whenever you need a reminder of how to set a parameter or help interpreting an error message.
+| [Appendix A: API Reference](12.1_api_ref.md) | You need a parameter, request header, stop reason, or error code |
+| [Appendix B: Frequently Asked Questions](12.2_faq.md) | You hit a refusal, a cutoff, a 429, or a cache miss |
+| [Appendix C: Glossary](12.3_glossary.md) | You want to check what a term means |
+| [Appendix D: Resources](12.4_resources.md) | You are looking for official documentation, papers, blogs, or tools |
+| [Appendix E: Pricing and Cost Reference](12.5_pricing.md) | You need a price or a cost estimate |
+| [Appendix F: Claude vs. Its Competitors](12.6_model_comparison.md) | You are choosing among Claude, GPT, and Gemini, or migrating from another vendor |
+| [Appendix G: Rapidly Changing Facts](12.7_volatile_facts.md) | You need a model ID, retirement date, cache price, or per-model restriction |
+| [Appendix H: Version and Migration History](12.8_version_migration.md) | You maintain older code or want to know what a version changed |

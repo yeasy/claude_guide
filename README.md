@@ -10,11 +10,9 @@
 
 ## 关于本书
 
-**Claude** 是目前业界最先进的生产环境大语言模型之一。本书是面向开发者、产品负责人、自动化工程师和企业架构师的 Claude 生态落地手册，重点回答：什么时候选择 Claude，如何选择 Claude 的产品面，以及如何把 API、Claude Code、Agent SDK、MCP、Skills、Computer Use 和安全治理组合成可上线方案。
+本书面向用 Claude 开发产品和自动化流程的开发者、产品负责人与架构师，回答三个问题：什么任务适合交给 Claude，选哪个型号和接口，怎样把 API、Claude Code、Agent SDK、MCP、Skills 和 Computer Use 安全地组合起来。通用的提示词工程、上下文工程、智能体理论和 Harness 工程由姊妹篇讲解，本书只在需要时引用。
 
-> *注：本书不会替代通用提示词工程、上下文工程、智能体理论或 Harness 工程专著；这些主题会在需要时交叉引用。本书聚焦 Claude 特有能力、接口边界、产品组合、迁移策略和上线判断。模型 ID、价格、上下文窗口和功能可用性变化很快，生产选型请以官方模型页、价格页和相关产品文档为准。*
-
-本书围绕 Claude Fable、Opus、Sonnet、Haiku 各系列的核心能力展开；弃用状态同样以官方模型页为准。
+> 型号、价格、上下文窗口和功能可用性变化很快，选型前请核对官方[模型页](https://platform.claude.com/docs/en/models/overview)、[价格页](https://platform.claude.com/docs/en/about-claude/pricing)和[弃用说明](https://platform.claude.com/docs/en/about-claude/model-deprecations)。
 
 ## 从哪里开始
 
@@ -61,9 +59,9 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 
 ## 全书结构
 
-- **基础篇（第 1–2 章）** · [Claude 概览与模型选择](https://yeasy.gitbook.io/claude_guide/di-yi-bu-fen-ji-chu-pian/01_intro)、[提示工程](https://yeasy.gitbook.io/claude_guide/di-yi-bu-fen-ji-chu-pian/02_prompt)。
+- **基础篇（第 1–2 章）** · [Claude 概览与模型选择](https://yeasy.gitbook.io/claude_guide/di-yi-bu-fen-ji-chu-pian/01_intro)、[提示词工程](https://yeasy.gitbook.io/claude_guide/di-yi-bu-fen-ji-chu-pian/02_prompt)。
 - **工具篇（第 3–5 章）** · [工具调用](https://yeasy.gitbook.io/claude_guide/di-er-bu-fen-gong-ju-pian/03_tools)、[MCP](https://yeasy.gitbook.io/claude_guide/di-er-bu-fen-gong-ju-pian/04_mcp) 和 [Computer Use](https://yeasy.gitbook.io/claude_guide/di-er-bu-fen-gong-ju-pian/05_computer_use)。
-- **进阶篇（第 6–8 章）** · [Skills](https://yeasy.gitbook.io/claude_guide/di-san-bu-fen-jin-jie-pian/06_skills)、[Claude Code](https://yeasy.gitbook.io/claude_guide/di-san-bu-fen-jin-jie-pian/07_coding) 与 [Agent 架构设计](https://yeasy.gitbook.io/claude_guide/di-san-bu-fen-jin-jie-pian/08_agent)。
+- **进阶篇（第 6–8 章）** · [Skills](https://yeasy.gitbook.io/claude_guide/di-san-bu-fen-jin-jie-pian/06_skills)、[Claude Code](https://yeasy.gitbook.io/claude_guide/di-san-bu-fen-jin-jie-pian/07_coding) 与 [智能体架构设计](https://yeasy.gitbook.io/claude_guide/di-san-bu-fen-jin-jie-pian/08_agent)。
 - **实战篇（第 9–11 章）** · [企业应用案例](https://yeasy.gitbook.io/claude_guide/di-si-bu-fen-shi-zhan-pian/09_practical)、[成本与性能](https://yeasy.gitbook.io/claude_guide/di-si-bu-fen-shi-zhan-pian/10_optimization)、[安全与伦理](https://yeasy.gitbook.io/claude_guide/di-si-bu-fen-shi-zhan-pian/11_safety)。
 - **进阶能力（第 13 章）** · [Claude 前沿特性、上下文工程与模型可解释性](https://yeasy.gitbook.io/claude_guide/di-wu-bu-fen-jin-jie-neng-li/13_advanced)。
 - **[附录](https://yeasy.gitbook.io/claude_guide/fu-lu/12_appendix)** · API、常见问题、术语、资源、定价与竞品对比，以及[快变事实核验表](https://yeasy.gitbook.io/claude_guide/fu-lu/12_appendix/12.7_volatile_facts)。

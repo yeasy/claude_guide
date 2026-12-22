@@ -4,17 +4,15 @@ A practical guide to prompting Claude, working with the API and Claude Code, and
 
 **[Read online](https://baohua.ai/books/claude_guide/en/)** · [Chinese edition](https://baohua.ai/books/claude_guide/) · [GitBook (Chinese)](https://yeasy.gitbook.io/claude_guide/di-yi-bu-fen-ji-chu-pian/01_intro)
 
-[Contents on GitHub](https://github.com/yeasy/claude_guide/blob/main/en/SUMMARY.md) · [Download PDF](https://github.com/yeasy/claude_guide/releases/download/preview-pdf/claude_guide-en.pdf)
+[Contents on GitHub](https://github.com/yeasy/claude_guide/blob/main/en/SUMMARY.md) · [Preview PDF](https://github.com/yeasy/claude_guide/releases/download/preview-pdf/claude_guide-en.pdf)
 
 <img src="cover.png" width="210" alt="Claude Technical Guide cover">
 
 ## About This Book
 
-This book helps developers, product owners, automation engineers, and enterprise architects decide when to use Claude and which interface to choose. It explains how to combine the API, Claude Code, the Agent SDK, MCP, Skills, and Computer Use with the security controls a production system needs.
+This book is for developers, product owners, and architects who build products and automation with Claude. It answers three questions: which tasks suit Claude, which model and interface to choose, and how to combine the API, Claude Code, the Agent SDK, MCP, Skills, and Computer Use safely. Companion guides cover prompt engineering, context engineering, agent theory, and harness engineering in general; this book refers to them where relevant.
 
-> This guide focuses on Claude’s capabilities, API limits, product choices, migration strategies, and readiness for production. It refers to separate guides on prompting, context engineering, agent design, and harness engineering where relevant. Model IDs, prices, context windows, and feature availability change frequently. Check the official model and pricing pages and the relevant product documentation before deployment.
-
-The book covers the core capabilities of the Claude Fable, Opus, Sonnet, and Haiku families. Consult the official model page for deprecation status as well.
+> Models, prices, context windows, and feature availability change quickly. Before you choose a model, check the official [model](https://platform.claude.com/docs/en/models/overview), [pricing](https://platform.claude.com/docs/en/about-claude/pricing), and [deprecation](https://platform.claude.com/docs/en/about-claude/model-deprecations) pages.
 
 ## Where to Start
 
@@ -29,7 +27,7 @@ The book covers the core capabilities of the Claude Fable, Opus, Sonnet, and Hai
 If you're new to Claude, spend five minutes trying a conversation (2 minutes), rewriting a prompt (2 minutes), and learning [how tool use works](03_tools/3.1_overview.md) (1 minute). General users can continue with Chapters 1–3 to learn about model selection, everyday conversations, and tool use.
 
 - **AI application developers and automation engineers** · Read Chapters 1–2 first. Then work through Chapters 3–8 with the API reference in Appendix A. Finally, use Chapters 9–11 and Appendix G to review case studies, costs, and security requirements.
-- **Product owners, business professionals, and enterprise architects** · Start with Chapter 1 to understand Claude's capabilities and limitations. Read selected sections of Chapters 8–11 to plan your application. Then consult Chapter 13 and Appendixes A, F, and G to verify the interfaces and capabilities your design relies on.
+- **Product owners, business professionals, and enterprise architects** · Start with Chapter 1 to understand Claude's capabilities and limitations. Read selected sections of Chapters 8–11 to plan your application. Then consult Chapter 13 and Appendices A, F, and G to verify the interfaces and capabilities your design relies on.
 - **Prompt engineers** · Read Chapters 1–2 and Sections 3.1–3.3. Then use the examples in Chapters 4–6 to practice structuring prompts, calling tools, and designing multimodal tasks.
 - **AI research enthusiasts** · Start with Chapter 1 to learn how the models have evolved. Then read [Interpreting Model Internals](13_advanced/13.4_model_interpretability.md).
 
@@ -61,12 +59,12 @@ Before running `messages_api.py` against the live API, set `ANTHROPIC_API_KEY` a
 
 ## Book Structure
 
-- **Fundamentals (Chapters 1–2)** · [Claude Overview and Model Selection](01_intro/README.md) and [Prompt Engineering](02_prompt/README.md).
+- **Foundations (Chapters 1–2)** · [Claude Overview and Model Selection](01_intro/README.md) and [Prompt Engineering](02_prompt/README.md).
 - **Tools (Chapters 3–5)** · [Tool Use](03_tools/README.md), [MCP](04_mcp/README.md), and [Computer Use](05_computer_use/README.md).
 - **Advanced Topics (Chapters 6–8)** · [Skills](06_skills/README.md), [Claude Code](07_coding/README.md), and [Agent Architecture Design](08_agent/README.md).
-- **Putting Claude into Practice (Chapters 9–11)** · [Enterprise Case Studies](09_practical/README.md), [Cost and Performance](10_optimization/README.md), and [Safety and Ethics](11_safety/README.md).
+- **Practical Applications (Chapters 9–11)** · [Enterprise Case Studies](09_practical/README.md), [Cost and Performance](10_optimization/README.md), and [Safety and Ethics](11_safety/README.md).
 - **Advanced Capabilities (Chapter 13)** · [Emerging Claude Features, Context Engineering, and Model Interpretability](13_advanced/README.md).
-- **[Appendixes](12_appendix/README.md)** · API reference, frequently asked questions, glossary, resources, pricing, competitor comparisons, and a [Checklist for Verifying Frequently Changing Facts](12_appendix/12.7_volatile_facts.md).
+- **[Appendices](12_appendix/README.md)** · API reference, frequently asked questions, glossary, resources, pricing, competitor comparisons, and a [Verification Checklist for Rapidly Changing Facts](12_appendix/12.7_volatile_facts.md).
 
 ## Further Reading
 

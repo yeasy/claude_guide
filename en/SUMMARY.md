@@ -68,7 +68,7 @@
   * [7.4 IDE Integration and Workflows](07_coding/7.4_ide.md)
   * [7.5 Autonomous Coding Practices and Case Studies](07_coding/7.5_practical.md)
   * [7.6 Advanced Claude Code Features and the Cross-Platform Ecosystem](07_coding/7.6_advanced.md)
-  * [7.7 Routines: Automating Tasks with Claude Code](07_coding/7.7_routines.md)
+  * [7.7 Cloud Scheduled Tasks: Automating Work with Claude Code](07_coding/7.7_routines.md)
   * [7.8 Cowork: An Agent Tool for Everyone](07_coding/7.8_cowork.md)
   * [Chapter Summary](07_coding/summary.md)
 
@@ -124,8 +124,8 @@
   * [Appendix C: Glossary](12_appendix/12.3_glossary.md)
   * [Appendix D: Recommended Resources](12_appendix/12.4_resources.md)
   * [Appendix E: Claude Pricing and Cost Reference](12_appendix/12.5_pricing.md)
-  * [Appendix F: Claude and Its Competitors—A Comprehensive Selection Guide](12_appendix/12.6_model_comparison.md)
-  * [Appendix G: Checklist for Verifying Rapidly Changing Facts](12_appendix/12.7_volatile_facts.md)
+  * [Appendix F: Claude vs. Its Competitors—A Comprehensive Selection Guide](12_appendix/12.6_model_comparison.md)
+  * [Appendix G: Verification Checklist for Rapidly Changing Facts](12_appendix/12.7_volatile_facts.md)
   * [Appendix H: Claude Version and Migration History](12_appendix/12.8_version_migration.md)
 
 * [Epilogue: From Tool to Partner](EPILOGUE.md)

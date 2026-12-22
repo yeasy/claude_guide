@@ -12,7 +12,7 @@
   * [1.5 五分钟快速上手：API 与 Claude Code CLI](01_intro/1.5_quickstart.md)
   * [本章小结](01_intro/summary.md)
 
-* [第二章 提示工程核心技术](02_prompt/README.md)
+* [第二章 提示词工程核心技术](02_prompt/README.md)
   * [2.1 提示词基础：Claude 特定的最佳实践](02_prompt/2.1_basics.md)
   * [2.2 使用 XML 标签结构化指令](02_prompt/2.2_xml.md)
   * [2.3 系统提示词设计](02_prompt/2.3_system_prompt.md)
@@ -28,7 +28,7 @@
   * [3.1 工具概述与工作原理](03_tools/3.1_overview.md)
   * [3.2 定义工具 Schema](03_tools/3.2_schema.md)
   * [3.3 处理工具调用与结果反馈](03_tools/3.3_results.md)
-  * [3.4 Agent 编排模式与复杂流程](03_tools/3.4_orchestration.md)
+  * [3.4 智能体编排模式与复杂流程](03_tools/3.4_orchestration.md)
   * [3.5 高级特性：程序化工具调用与代码执行](03_tools/3.5_programmatic.md)
   * [3.6 工具搜索：大规模工具库的按需加载](03_tools/3.6_tool_search.md)
   * [3.7 结构化输出：保证响应格式的可靠性](03_tools/3.7_structured_outputs.md)
@@ -68,18 +68,18 @@
   * [7.4 IDE 集成与工作流](07_coding/7.4_ide.md)
   * [7.5 自主编码实践与案例](07_coding/7.5_practical.md)
   * [7.6 Claude Code 高阶特性与多端生态](07_coding/7.6_advanced.md)
-  * [7.7 Routines：Claude Code 自动化任务](07_coding/7.7_routines.md)
-  * [7.8 Cowork：面向全员的 Agent 工具](07_coding/7.8_cowork.md)
+  * [7.7 云端定时任务：Claude Code 自动化](07_coding/7.7_routines.md)
+  * [7.8 Cowork：面向全员的智能体工具](07_coding/7.8_cowork.md)
   * [本章小结](07_coding/summary.md)
 
-* [第八章 Agent 架构设计](08_agent/README.md)
-  * [8.1 Claude Agent 概述](08_agent/8.1_intro.md)
-  * [8.2 Agent 设计模式](08_agent/8.2_patterns.md)
+* [第八章 智能体架构设计](08_agent/README.md)
+  * [8.1 Claude 智能体概述](08_agent/8.1_intro.md)
+  * [8.2 智能体设计模式](08_agent/8.2_patterns.md)
   * [8.3 上下文管理与记忆](08_agent/8.3_memory.md)
   * [8.4 扩展思考：深度推理模式](08_agent/8.4_extended_thinking.md)
-  * [8.5 多 Agent 协作模式与实现框架](08_agent/8.5_collaboration.md)
+  * [8.5 多智能体协作模式与实现框架](08_agent/8.5_collaboration.md)
   * [8.6 Agent SDK 深度指南：构建多智能体协作系统](08_agent/8.6_agent_sdk_deep_dive.md)
-  * [8.7 Managed Agents：全托管 Agent 平台](08_agent/8.7_managed_agents.md)
+  * [8.7 Managed Agents：全托管智能体平台](08_agent/8.7_managed_agents.md)
   * [本章小结](08_agent/summary.md)
 
 ## 第四部分：实战篇
@@ -93,7 +93,7 @@
 
 * [第十章 成本优化与性能调优](10_optimization/README.md)
   * [10.1 Token 计费原理与成本模型](10_optimization/10.1_pricing.md)
-  * [10.2 提示缓存](10_optimization/10.2_caching.md)
+  * [10.2 提示词缓存](10_optimization/10.2_caching.md)
   * [10.3 上下文窗口管理](10_optimization/10.3_context_mgmt.md)
   * [10.4 模型选择与路由策略：Model Routing 与 Cascading](10_optimization/10.4_selection.md)
   * [本章小结](10_optimization/summary.md)
@@ -113,7 +113,7 @@
   * [13.1 Claude 5 系列现状与迁移评估](13_advanced/13.1_claude5_preview.md)
   * [13.2 长对话管理实战指南](13_advanced/13.2_infinite_chats.md)
   * [13.3 Context Engineering 概览：从提示词工程到上下文工程](13_advanced/13.3_context_engineering.md)
-  * [13.4 模型内部可解释性：Anthropic 的解释性研究进展](13_advanced/13.4_model_interpretability.md)
+  * [13.4 模型内部可解释性：Anthropic 的研究进展](13_advanced/13.4_model_interpretability.md)
   * [本章小结](13_advanced/summary.md)
 
 ## 附录
