@@ -1,35 +1,18 @@
-# Chapter 6 The Skills System
+# Chapter 6: The Skills System
 
-Skills let you define a workflow once and reuse it across Claude sessions. Anthropic introduced them in 2025.
+Some tasks require you to explain the same process, standards, and caveats to Claude every time. Agent Skills put that material in a folder together with scripts and reference files. Claude normally sees only the name and description, and reads the rest when a task calls for it.
 
----
+Two things make Skills hard to write well. The description must lead Claude to use the Skill when it applies and leave it alone when it does not. The body should contain only what Claude does not already know, with any step that must be exact handed to a script. Only a comparison with and without the Skill shows whether it helps.
 
-## What Are Skills?
+## Chapter Map
 
-A Skill is a folder of instructions, scripts, and resources for a particular task. Claude can discover and use it automatically.
-
----
-
-## Learning Objectives
-
-- [ ] Understand what Skills are and how they are organized
-- [ ] Use built-in Skills for common tasks
-- [ ] Create custom Skills
-- [ ] Combine multiple Skills into complex workflows
+- [6.1 What Are Claude Skills?](6.1_intro.md): layered loading, measured results, and how Skills relate to Projects and MCP.
+- [6.2 Structure and Components of Skills](6.2_structure.md): the `SKILL.md` format, writing descriptions, the creation workflow, and installation on claude.ai, Claude Code, and the API.
+- [6.3 Using Built-in Skills](6.3_builtin.md): the four official document Skills and `skill-creator`.
+- [6.4 Creating Custom Skills](6.4_custom.md): Claude Code extension fields, a script example, security review, and distribution within an organization.
+- [6.5 Combining Skills and Using Advanced Techniques](6.5_combination.md): using several Skills together, version pinning, and runtime differences between products.
+- [6.6 Debugging and Optimizing Skills](6.6_debugging.md): diagnosing triggering and execution problems, reducing context use, and measuring results.
 
 ---
 
-## Chapter Guide
-
-| Section | Topic |
-|------|------|
-| [6.1](6.1_intro.md) | What Are Claude Skills? |
-| [6.2](6.2_structure.md) | Skill Structure and Components |
-| [6.3](6.3_builtin.md) | Using Built-in Skills |
-| [6.4](6.4_custom.md) | Creating Custom Skills |
-| [6.5](6.5_combination.md) | Combining Skills and Advanced Usage |
-| [6.6](6.6_debugging.md) | Debugging and Optimizing Skills |
-
----
-
-> 💡 Skills are available in Claude.ai, Claude Code, and the API.
+➡️ [6.1 What Are Claude Skills? Adding Specialized Capabilities with Modules](6.1_intro.md)

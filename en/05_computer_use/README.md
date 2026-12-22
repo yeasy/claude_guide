@@ -1,39 +1,17 @@
 # Chapter 5: Computer Use
 
-Computer Use lets Claude operate a graphical interface by interpreting screenshots and requesting mouse and keyboard actions.
+Computer use lets Claude see the screen through screenshots and request mouse and keyboard actions, so it can work with software that has no API. Your program performs the actions. Claude only requests them, which means that isolation, approval, and stopping conditions are yours to implement.
+
+It is slower than an API and makes more mistakes. This chapter addresses three questions: which tasks suit it, how to implement the loop of screenshots and actions correctly, and how to keep the damage from wrong actions and prompt injection within acceptable limits.
+
+## Chapter Map
+
+- [5.1 Overview](5.1_overview.md): Comparison with APIs, browser tools, and RPA, along with use cases and main risks
+- [5.2 How It Works](5.2_loop.md): The members of the toolset, batch actions and failure handling, coordinate scaling, and token costs
+- [5.3 Environment and Sandboxing](5.3_env.md): Running the official demo container, limiting network access and permissions, and diagnosing black screens and missed clicks
+- [5.4 Desktop Automation in Practice](5.4_practical.md): Form entry, interface checks, and a multi-application task
+- [5.5 Limitations and Best Practices](5.5_best_practices.md): Known limitations, prompt writing, hybrid architectures, and screenshot privacy
 
 ---
 
-## What Computer Use Can Do
-
-With appropriate permissions, Claude can perform several kinds of tasks through the interface.
-
-- Operate desktop applications directly
-- Fill out forms and click buttons
-- Work with systems that have no API
-- Automate tasks from start to finish
-
----
-
-## Learning Objectives
-
-- [ ] Understand how Computer Use works
-- [ ] Set up a secure runtime environment
-- [ ] Build a desktop automation agent
-- [ ] Understand the limitations and best practices
-
----
-
-## Chapter Guide
-
-| Section | Topic |
-|------|------|
-| [5.1](5.1_overview.md) | Overview of Computer Use |
-| [5.2](5.2_loop.md) | How It Works: Screenshots, Recognition, and Action |
-| [5.3](5.3_env.md) | Environment Setup and Secure Sandboxing |
-| [5.4](5.4_practical.md) | Hands-On: Building a Desktop Automation Agent |
-| [5.5](5.5_best_practices.md) | Limitations and Best Practices |
-
----
-
-> ⚠️ **Security Warning**: Computer Use performs real actions in graphical interfaces and browsers. Always run it in a sandbox and keep sensitive accounts and data out of Claude’s reach.
+➡️ [5.1 Overview of Computer Use Capabilities](5.1_overview.md)

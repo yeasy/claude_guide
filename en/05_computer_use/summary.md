@@ -1,46 +1,13 @@
 ## Chapter Summary
 
-Computer Use lets Claude interact with software through its graphical interface.
+**Computer use lets Claude operate software that has no API. It is slow, makes mistakes, and can be misled by what is on the screen, so use it only for steps that must go through a graphical interface, and have your program handle isolation, approval, and verification.**
 
-### Key Concepts
+- **Overview (5.1)**: Claude requests mouse and keyboard actions based on screenshots and can cope with interface changes. Use an API or MCP server first if there is one, and consider browser tools for web-only tasks.
+- **How it works (5.2)**: Your application performs the actions. A batch runs in order and stops at the first failure, and every call needs a result. Coordinates are in screenshot pixels and must be converted if the screenshot was scaled.
+- **Environment (5.3)**: Run in a dedicated container or virtual machine, don’t mount host credentials, and limit the reachable domains and the user’s permissions.
+- **Examples (5.4)**: Let the program split the task and verify the results independently. Approve submissions against a screenshot, and keep browsing untrusted pages separate from using signed-in accounts.
+- **Limitations and practices (5.5)**: Claude may make a mistake without noticing. Ask for checks in the prompt, and cap turns and cost in the program.
 
-#### When to Use a Graphical Interface
-
-*   **APIs and GUIs**. APIs provide programmatic access. When a usable API is missing, Computer Use can operate the same interface a person would use. The 99% estimate in Section 5.1 illustrates the scale of the problem.
-*   **Visual recognition**. A description such as “Click the blue login button” can survive interface changes that invalidate a fixed selector such as `#login-btn-v2`. Verify results with screenshots and use retries, logs, and human confirmation as appropriate.
-
-#### How It Works
-
-*   Computer Use follows an **OODA loop**: Observe (screenshot) -> Orient (vision model) -> Decide (ReAct) -> Act (mouse/keyboard).
-*   **Three Core Tools**: Claude’s basic toolkit consists of `computer` (mouse and keyboard control), `bash_20250124` (command line), and `text_editor_20250728` / `str_replace_based_edit_tool` (text editing).
-
-#### Safety First
-
-*   Desktop access exposes the applications and data available in the session.
-*   **Docker isolation** is the minimum requirement. Never run Computer Use directly on a host without isolation.
-*   **Human-in-the-loop (HITL) oversight**. Require confirmation before critical operations.
-
-#### Best Practices
-
-*   **Hybrid architecture**. Use SQL to query a database directly when possible. Reserve Computer Use for steps that require interaction with a graphical interface.
-*   **Prompt Engineering**: In this mode, prompts need additional details such as screen resolution and descriptions of visual features (visual grounding).
-
-### Developer Checklist
-
-- [ ] **Sandbox**: Am I running the demo in Docker rather than directly on my personal MacBook?
-- [ ] **Access Controls**: Have I restricted the container’s network access to prevent data leaks?
-- [ ] **Cost Awareness**: Am I aware that screenshots consume a large number of tokens at every step?
-- [ ] **Fault Tolerance**: Does my code include `try-retry` logic to handle slow UI loading or clicks that have no effect?
-
-### Next Chapter
-
-With Computer Use, Claude is like a new intern who can read the screen and click the mouse.
-To take on more specialized roles, Claude also needs domain-specific skills, such as writing high-quality Python code or articles that follow SEO guidelines.
-
-The next chapter introduces **Skills**, which give Claude these capabilities.
+Being able to operate an interface isn’t the same as knowing how work is done in a particular field. The next chapter covers how to supply that knowledge with Skills.
 
 ➡️ [Chapter 6: The Skills System](../06_skills/README.md)
-
----
-
-> 📝 **Found an error or have a suggestion?** Submit an [issue](https://github.com/yeasy/claude_guide/issues) or a [PR](https://github.com/yeasy/claude_guide/pulls).
