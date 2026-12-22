@@ -50,7 +50,12 @@ def api_message(*, content, stop_reason: str) -> Message:
 
 class GoldenPathTests(unittest.TestCase):
     def test_langgraph_revisions_use_feedback_and_stop(self):
-        chapter = (ROOT / "08_agent/8.5_collaboration.md").read_text(encoding="utf-8")
+        for edition in ("", "en/"):
+            with self.subTest(edition=edition or "zh"):
+                self.check_langgraph_revisions(edition)
+
+    def check_langgraph_revisions(self, edition: str):
+        chapter = (ROOT / edition / "08_agent/8.5_collaboration.md").read_text(encoding="utf-8")
         section = chapter.split("#### LangGraph\n", 1)[1]
         nodes = section.split("```python\n", 1)[1].split("\n```", 1)[0]
         llm = Mock()
@@ -65,6 +70,11 @@ class GoldenPathTests(unittest.TestCase):
         llm.with_structured_output.assert_called_once_with(verdict, method="json_schema")
         reviewer.invoke.return_value = verdict(approved=False, feedback="Not LGTM: handle empty input")
         llm.invoke.return_value.text = "first draft"
+        for stop in ("max_tokens", "refusal", "model_context_window_exceeded"):
+            llm.invoke.return_value.response_metadata = {"stop_reason": stop}
+            with self.assertRaises(RuntimeError):
+                namespace["coder_agent"](state)
+        llm.invoke.return_value.response_metadata = {"stop_reason": "end_turn"}
         state.update(namespace["coder_agent"](state))
         state.update(namespace["reviewer_agent"](state))
         self.assertEqual(namespace["after_review"](state), "revise")
@@ -105,7 +115,7 @@ class GoldenPathTests(unittest.TestCase):
             [
                 {
                     "model": "claude-sonnet-5-6",
-                    "max_tokens": 1024,
+                    "max_tokens": 4096,
                     "messages": [{"role": "user", "content": "你好"}],
                 }
             ],
@@ -174,6 +184,28 @@ class GoldenPathTests(unittest.TestCase):
         self.assertEqual(replay[2]["content"][0]["type"], "tool_result")
         self.assertEqual(replay[2]["content"][0]["tool_use_id"], "toolu_weather_1")
         self.assertEqual(replay[2]["content"][0]["content"], "Paris: 21 C")
+
+    def test_tool_failures_are_reported_to_claude(self):
+        calls = [
+            ToolUseBlock(type="tool_use", id=f"toolu_{i}", name=name, input={"city": "Paris"}, caller=None)
+            for i, name in enumerate(("weather", "broken", "missing"))
+        ]
+        replies = iter([
+            api_message(content=calls, stop_reason="tool_use"),
+            api_message(content=[AnthropicTextBlock(type="text", text="ok", citations=None)], stop_reason="end_turn"),
+        ])
+
+        def broken(city):
+            raise TimeoutError(city)
+
+        result = load("tool_use_loop").run_tool_loop(
+            "weather?",
+            tools={"weather": lambda city: "21 C", "broken": broken},
+            create=lambda **_: next(replies),
+        )
+        results = result.messages[-1]["content"]
+        self.assertEqual([item["tool_use_id"] for item in results], ["toolu_0", "toolu_1", "toolu_2"])
+        self.assertEqual([item.get("is_error", False) for item in results], [False, True, True])
 
     def test_agent_sdk_success_and_error_events_without_network(self):
         module = load("agent_sdk_minimal")

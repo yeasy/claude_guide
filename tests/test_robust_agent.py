@@ -1,5 +1,7 @@
 """Run the contract review program in chapter 8.6 (both editions) without calling the API."""
 
+import contextlib
+import io
 import re
 import sys
 import tempfile
@@ -89,6 +91,28 @@ class ContractReviewTests(unittest.IsolatedAsyncioTestCase):
                 module, _ = self.load(language, result(stop_reason=reason, result="ok"))
                 self.assertEqual((await module.run_once("p", module.base_options(ROOT))).text, "ok")
 
+    async def test_missing_output_and_unknown_stops_are_failures(self):
+        schema = {"output_format": {"type": "json_schema", "schema": {}}}
+        for language in LANGUAGES:
+            for reply, options in ((result(result="text only"), schema), (result(stop_reason=None), {}),
+                                   (result(stop_reason="pause_turn"), {})):
+                with self.subTest(language=language, reply=reply):
+                    module, calls = self.load(language, reply)
+                    with self.assertRaises(module.RunFailed):
+                        await module.run_with_retry("p", module.base_options(ROOT, **options))
+                    self.assertEqual(len(calls), 1)
+
+    async def test_cost_includes_failed_attempts(self):
+        for language in LANGUAGES:
+            with self.subTest(language=language), patch("asyncio.sleep", new=AsyncMock()):
+                module, _ = self.load(language, api_error(529), api_error(529), result(result="ok"))
+                outcome = await module.run_with_retry("p", module.base_options(ROOT))
+                self.assertAlmostEqual(outcome.cost_usd, 0.3)
+                module, _ = self.load(language, api_error(529))
+                with self.assertRaises(module.RunFailed) as caught:
+                    await module.run_with_retry("p", module.base_options(ROOT))
+                self.assertAlmostEqual(caught.exception.cost_usd, 0.3)
+
     async def test_iteration_returns_the_accepted_draft(self):
         for language in LANGUAGES:
             with self.subTest(language=language), tempfile.TemporaryDirectory() as folder:
@@ -122,6 +146,20 @@ class ContractReviewTests(unittest.IsolatedAsyncioTestCase):
                 module, calls = self.load(language, risks("clause"))
                 reports, failures = await module.review_all(paths, cache)
                 self.assertEqual((len(reports), failures, len(calls)), (3, {}, 2))
+
+    async def test_identical_contracts_and_empty_folders(self):
+        for language in LANGUAGES:
+            with self.subTest(language=language), tempfile.TemporaryDirectory() as folder:
+                module, calls = self.load(language, risks("same clause"))
+                with contextlib.redirect_stderr(io.StringIO()) as errors:
+                    self.assertEqual(await module.main(Path(folder)), 1)
+                self.assertTrue(errors.getvalue())
+                paths = [Path(folder) / f"{name}.md" for name in "ab"]
+                for path in paths:
+                    path.write_text("same clause", encoding="utf-8")
+                reports, _ = await module.review_all(paths, Path(folder) / "cache", limit=1)
+                self.assertEqual([item["contract"] for item in reports], ["a.md", "b.md"])
+                self.assertEqual(len(calls), 1)
 
     async def test_path_guard_denies_paths_outside_the_folder(self):
         for language in LANGUAGES:

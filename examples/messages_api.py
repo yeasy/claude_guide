@@ -37,7 +37,7 @@ def send_message(
         create = Anthropic().messages.create
     response = create(
         model=model,
-        max_tokens=1024,
+        max_tokens=4096,
         messages=[{"role": "user", "content": prompt}],
     )
     stop_reason = _value(response, "stop_reason")

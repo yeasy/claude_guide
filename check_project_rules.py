@@ -34,183 +34,17 @@ VOLATILE_STATUS_RE = re.compile(
 SONNET_46_RE = re.compile(r"(?:Claude\s+)?Sonnet 4\.6|claude-sonnet-4-6")
 
 
-def _sonnet_46_entries(
-    path: str,
-    lines: tuple[int, ...],
-    reason: str,
-    *,
-    english_lines: tuple[int, ...] = (),
-) -> dict[tuple[str, int], str]:
-    """Expand a reviewed context into explicit file-and-line approvals."""
-
-    entries = {(path, line): reason for line in lines}
-    entries.update({(f"en/{path}", line): reason for line in english_lines})
-    return entries
-
-
-SONNET_46_ALLOWLIST: dict[tuple[str, int], str] = {
-    **_sonnet_46_entries(
-        "01_intro/1.2_model_family.md",
-        (76,),
-        "Sonnet 5.6 unit price stated against the 4.6 baseline it replaces.",
-        english_lines=(76,),
-    ),
-    **_sonnet_46_entries(
-        "01_intro/1.4_model_selection.md",
-        (80,),
-        "Sonnet 5 unit price stated against the 4.6 baseline it replaces.",
-        english_lines=(80,),
-    ),
-    **_sonnet_46_entries(
-        "12_appendix/12.5_pricing.md",
-        (24,),
-        "Sonnet 5 unit price stated against the 4.6 baseline it replaces.",
-        english_lines=(24,),
-    ),
-    **_sonnet_46_entries(
-        "01_intro/1.1_born.md",
-        (76,),
-        "Historical release timeline entry for the February 2026 launch.",
-        english_lines=(76,),
-    ),
-    **_sonnet_46_entries(
-        "12_appendix/12.8_version_migration.md",
-        (25, 55, 59),
-        "Historical model-family evolution and the 4.5-to-4.6 comparison.",
-        english_lines=(25, 55, 59),
-    ),
-    **_sonnet_46_entries(
-        "12_appendix/12.8_version_migration.md",
-        (33, 51),
-        "Sonnet 5 migration target and legacy thinking compatibility reference.",
-        english_lines=(33, 51),
-    ),
-    **_sonnet_46_entries(
-        "10_optimization/10.2_caching.md",
-        (536,),
-        "Worked example still priced at the Sonnet 4.6 cache-read rate; the line names the Sonnet 5 rate alongside it.",
-        english_lines=(546,),
-    ),
-    **_sonnet_46_entries(
-        "01_intro/1.3_capabilities.md",
-        (12,),
-        "Explicit migration-period context-window compatibility baseline.",
-        english_lines=(12,),
-    ),
-    **_sonnet_46_entries(
-        "01_intro/1.4_model_selection.md",
-        (40, 41, 74, 83, 114, 128),
-        "Explicit Sonnet 5 migration, token recount, and rollback guidance.",
-        english_lines=(40, 41, 74, 83, 114, 128),
-    ),
-    **_sonnet_46_entries(
-        "02_prompt/2.1_basics.md",
-        (39,),
-        "Explicit migration-period context-window compatibility baseline.",
-        english_lines=(39,),
-    ),
-    **_sonnet_46_entries(
-        "02_prompt/2.5_cot.md",
-        (112,),
-        "Legacy thinking-mode compatibility reference for migration only.",
-        english_lines=(112,),
-    ),
-    **_sonnet_46_entries(
-        "02_prompt/2.6_format.md",
-        (10,),
-        "Compatibility warning that documents the legacy prefill boundary.",
-        english_lines=(10,),
-    ),
-    **_sonnet_46_entries(
-        "02_prompt/2.7_optimization.md",
-        (98,),
-        "Regression-testing example for a Sonnet 4.6-to-5 migration.",
-        english_lines=(98,),
-    ),
-    **_sonnet_46_entries(
-        "03_tools/3.5_programmatic.md",
-        (27,),
-        "Model table marks Sonnet 5 as the target and 4.6 as legacy-only.",
-        english_lines=(27,),
-    ),
-    **_sonnet_46_entries(
-        "05_computer_use/5.2_loop.md",
-        (48,),
-        "Legacy Computer Use tool-version compatibility baseline.",
-        english_lines=(48,),
-    ),
-    **_sonnet_46_entries(
-        "05_computer_use/5.3_env.md",
-        (42,),
-        "Legacy Computer Use tool-version compatibility baseline.",
-        english_lines=(42,),
-    ),
-    **_sonnet_46_entries(
-        "08_agent/8.4_extended_thinking.md",
-        (14, 39, 54),
-        "Legacy thinking syntax retained only for migration compatibility.",
-        english_lines=(14, 39, 54),
-    ),
-    **_sonnet_46_entries(
-        "08_agent/8.4_extended_thinking.md",
-        (158,),
-        "Official effort-level availability: `max` reaches back to the 4.6 generation while `xhigh` does not.",
-        english_lines=(158,),
-    ),
-    **_sonnet_46_entries(
-        "08_agent/summary.md",
-        (9,),
-        "Summary explicitly routes new work to Sonnet 5 and legacy work through migration.",
-        english_lines=(9,),
-    ),
-    **_sonnet_46_entries(
-        "10_optimization/10.2_caching.md",
-        (246,),
-        "Legacy model retained only as a cache-threshold compatibility baseline.",
-        english_lines=(246,),
-    ),
-    **_sonnet_46_entries(
-        "10_optimization/10.3_context_mgmt.md",
-        (3,),
-        "Legacy model retained only as a context-window compatibility baseline.",
-        english_lines=(3,),
-    ),
-    **_sonnet_46_entries(
-        "12_appendix/12.3_glossary.md",
-        (20, 55),
-        "Glossary records legacy context-window and prefill compatibility boundaries.",
-        english_lines=(20, 55),
-    ),
-    **_sonnet_46_entries(
-        "12_appendix/12.5_pricing.md",
-        (31,),
-        "Legacy price row is explicitly limited to migration, regression, and rollback.",
-        english_lines=(31,),
-    ),
-    **_sonnet_46_entries(
-        "12_appendix/12.7_volatile_facts.md",
-        (18,),
-        "Volatile-facts ledger records required changes for a 4.6-to-5 migration.",
-        english_lines=(18,),
-    ),
-    **_sonnet_46_entries(
-        "12_appendix/12.7_volatile_facts.md",
-        (16,),
-        "Ledger lists Sonnet 4.6 among the official Legacy models.",
-        english_lines=(16,),
-    ),
-    **_sonnet_46_entries(
-        "12_appendix/12.7_volatile_facts.md",
-        (19,),
-        "Ledger lists per-model minimum cacheable prefixes, legacy models included.",
-        english_lines=(19,),
-    ),
-    **_sonnet_46_entries(
-        "13_advanced/13.1_claude5_preview.md",
-        (49, 61),
-        "Migration table and checklist rows whose source model is Sonnet 4.6.",
-        english_lines=(49, 61),
-    ),
+# Pages that may still name Sonnet 4.6, as {page: (matching lines, reason)}. Each
+# entry covers the Chinese page and its en/ counterpart. Counting lines instead of
+# pinning line numbers keeps the entry valid when prose above a mention moves.
+SONNET_46_ALLOWLIST: dict[str, tuple[int, str]] = {
+    "01_intro/1.2_model_family.md": (1, "Price change between generations."),
+    "01_intro/1.4_model_selection.md": (1, "Migration advice for existing systems."),
+    "08_agent/8.4_extended_thinking.md": (2, "Legacy thinking and effort support, for migration."),
+    "12_appendix/12.5_pricing.md": (1, "Legacy price row, for migration and rollback."),
+    "12_appendix/12.7_volatile_facts.md": (6, "Ledger rows and migration notes for a Legacy model."),
+    "12_appendix/12.8_version_migration.md": (4, "Release history and the 4.5-to-4.6 comparison."),
+    "13_advanced/13.1_claude5_preview.md": (2, "Migration table and checklist whose source is 4.6."),
 }
 
 
@@ -354,9 +188,9 @@ def check_volatile_facts(
 
 def check_sonnet_46_usage(
     root: Path = ROOT,
-    allowlist: Mapping[tuple[str, int], str] | None = None,
+    allowlist: Mapping[str, tuple[int, str]] | None = None,
 ) -> list[str]:
-    """Allow Sonnet 4.6 only in exact, reasoned legacy or migration contexts."""
+    """Allow Sonnet 4.6 only on reviewed legacy or migration pages, never in code."""
 
     root = root.resolve()
     approved = SONNET_46_ALLOWLIST if allowlist is None else allowlist
@@ -370,23 +204,29 @@ def check_sonnet_46_usage(
         files.extend(examples.rglob("*.py"))
 
     issues: list[str] = []
-    observed: set[tuple[str, int]] = set()
+    observed: dict[str, int] = {}
     for path in sorted(set(files)):
         relative = path.relative_to(root).as_posix()
-        for line_no, line in enumerate(path.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
+        page = relative.removeprefix("en/")
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        prose = strip_fenced_blocks(text).splitlines()
+        for line_no, line in enumerate(text.splitlines(), 1):
             if not SONNET_46_RE.search(line):
                 continue
-            key = (relative, line_no)
-            observed.add(key)
-            if key not in approved:
+            if page not in approved:
                 issues.append(f"{relative}:{line_no}: Sonnet 4.6 use is not explicitly allowlisted")
+            elif not SONNET_46_RE.search(prose[line_no - 1]):
+                issues.append(f"{relative}:{line_no}: Sonnet 4.6 must not appear in a code block")
+            else:
+                observed[relative] = observed.get(relative, 0) + 1
 
-    for key, reason in approved.items():
-        relative, line_no = key
+    for page, (count, reason) in approved.items():
         if not reason.strip():
-            issues.append(f"{relative}:{line_no}: Sonnet 4.6 allowlist reason is empty")
-        if key not in observed:
-            issues.append(f"{relative}:{line_no}: Sonnet 4.6 allowlist entry no longer matches")
+            issues.append(f"{page}: Sonnet 4.6 allowlist reason is empty")
+        for relative in (page, f"en/{page}"):
+            found = observed.get(relative, 0)
+            if found != count:
+                issues.append(f"{relative}: Sonnet 4.6 appears on {found} lines, {count} reviewed")
     return issues
 
 

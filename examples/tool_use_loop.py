@@ -56,6 +56,18 @@ def _tool_schema(name: str, tool: Callable[..., Any]) -> dict[str, Any]:
     }
 
 
+def _run_tool(call: Mapping[str, Any], tools: Mapping[str, Callable[..., Any]]) -> dict[str, Any]:
+    """Return exactly one tool_result; report failures to Claude instead of raising."""
+    result = {"type": "tool_result", "tool_use_id": str(call["id"])}
+    name = str(call["name"])
+    if name not in tools:
+        return {**result, "content": f"Unknown tool: {name}", "is_error": True}
+    try:
+        return {**result, "content": str(tools[name](**dict(call.get("input", {}))))}
+    except Exception as error:  # Redact secrets and internal details here in production.
+        return {**result, "content": f"{type(error).__name__}: {error}", "is_error": True}
+
+
 def run_tool_loop(
     prompt: str,
     *,
@@ -90,20 +102,7 @@ def run_tool_loop(
         if not calls:
             raise RuntimeError("tool_use stop reason without a tool_use block")
         messages.append({"role": "assistant", "content": blocks})
-        results = []
-        for call in calls:
-            name = str(call["name"])
-            if name not in tools:
-                raise KeyError(f"unknown tool: {name}")
-            result = tools[name](**dict(call.get("input", {})))
-            results.append(
-                {
-                    "type": "tool_result",
-                    "tool_use_id": str(call["id"]),
-                    "content": str(result),
-                }
-            )
-        messages.append({"role": "user", "content": results})
+        messages.append({"role": "user", "content": [_run_tool(call, tools) for call in calls]})
     raise RuntimeError("tool loop exceeded max_turns")
 
 

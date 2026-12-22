@@ -104,7 +104,7 @@ class VolatileFactsTests(unittest.TestCase):
             "03_tools/3.5_programmatic.md",
             "12_appendix/12.6_model_comparison.md",
             "12_appendix/12.7_volatile_facts.md",
-            "13_advanced/README.md",
+            "13_advanced/13.1_claude5_preview.md",
         )
         for relative in current_snapshots:
             with self.subTest(path=relative):
@@ -146,7 +146,6 @@ class VolatileFactsTests(unittest.TestCase):
             ),
             "01_intro/1.2_model_family.md": (
                 "`claude-sonnet-5`",
-                "Fable 5 已于 2026-07-01 恢复全球访问",
             ),
             "08_agent/8.4_extended_thinking.md": (
                 "Sonnet 5 默认启用 Adaptive Thinking",
@@ -160,7 +159,7 @@ class VolatileFactsTests(unittest.TestCase):
             "13_advanced/13.1_claude5_preview.md": (
                 "迁移到 5.6 的检查清单",
                 "between_tools",
-                "约增加 30% token",
+                "约增加 30% Token",
                 '`stop_reason: "refusal"`',
                 "移除非默认 `temperature`、`top_p`、`top_k`",
             ),
@@ -175,8 +174,7 @@ class VolatileFactsTests(unittest.TestCase):
         for marker in (
             "新项目首评：Claude Sonnet 5.6",
             "既有 Sonnet 4.6",
-            "官方已取消原定 2026-09-01 上调至 $3/$15 的计划",
-            "约增加 30% token",
+            "约增加 30% Token",
             '| **Claude Sonnet 5.6** | ~$3.6 |',
             'MODEL_BALANCED = "claude-sonnet-5-6"',
             'MODEL_SOTA = "claude-opus-5-6"',
@@ -226,11 +224,30 @@ class Sonnet46UsageContractTests(unittest.TestCase):
                 ["active.md:1: Sonnet 4.6 use is not explicitly allowlisted"],
             )
 
+    def test_reviewed_pages_may_move_but_not_gain_or_lose_mentions(self):
+        allowlist = {"page.md": (1, "Legacy price row.")}
+        mention = "Sonnet 4.6 is a Legacy model.\n"
+        cases = (
+            ("intro\n\n" + mention, []),
+            (mention * 2, ["en/page.md: Sonnet 4.6 appears on 2 lines, 1 reviewed"]),
+            ("intro\n", ["en/page.md: Sonnet 4.6 appears on 0 lines, 1 reviewed"]),
+            (
+                mention + '```python\nmodel = "claude-sonnet-4-6"\n```\n',
+                ["en/page.md:3: Sonnet 4.6 must not appear in a code block"],
+            ),
+        )
+        for english, expected in cases:
+            with self.subTest(english=english), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / "en").mkdir()
+                (root / "page.md").write_text(mention, encoding="utf-8")
+                (root / "en/page.md").write_text(english, encoding="utf-8")
+                self.assertEqual(rules.check_sonnet_46_usage(root=root, allowlist=allowlist), expected)
+
     def test_repository_contains_only_reasoned_sonnet_46_uses(self):
         self.assertEqual(rules.check_sonnet_46_usage(), [])
-        self.assertTrue(rules.SONNET_46_ALLOWLIST)
-        for (relative, line_no), reason in rules.SONNET_46_ALLOWLIST.items():
-            with self.subTest(path=relative, line=line_no):
+        for page, (_, reason) in rules.SONNET_46_ALLOWLIST.items():
+            with self.subTest(page=page):
                 self.assertTrue(reason.strip())
 
     def test_main_checker_enforces_sonnet_46_usage_contract(self):

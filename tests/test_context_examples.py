@@ -61,6 +61,45 @@ class LongConversationTests(unittest.TestCase):
                 self.assertEqual(chat.ask(client_replying("done"), "q"), "done")
                 self.assertEqual([turn.text for turn in chat.turns], ["q", "done"])
 
+    def test_log_survives_odd_line_breaks_and_failed_writes(self):
+        for language in ("", "en"):
+            with self.subTest(language=language), tempfile.TemporaryDirectory() as folder:
+                module, log = load(language, "13.2_infinite_chats.md"), Path(folder) / "log.jsonl"
+                chat = module.Conversation(log)
+                chat.append("user", "a\u2028b\x85c\nd")
+                self.assertEqual(module.Conversation(log).turns, chat.turns)
+
+                saved, turns = log.read_bytes(), list(chat.turns)
+                real_open = Path.open
+
+                def failing_open(path, mode="r", **options):
+                    file = real_open(path, mode, **options)
+                    if "a" in mode:
+                        def write(text):
+                            with real_open(path, "ab") as partial:
+                                partial.write(text.encode()[:5])
+                            raise OSError("disk full")
+                        file.write = write
+                    return file
+
+                with patch.object(Path, "open", failing_open), self.assertRaises(OSError):
+                    chat.ask(client_replying("done"), "q")
+                self.assertEqual((log.read_bytes(), chat.turns), (saved, turns))
+
+                with self.assertRaises(ValueError):
+                    chat.ask(client_replying("done"), " ")
+                with self.assertRaises(RuntimeError):
+                    chat.ask(client_replying(" "), "q")
+                self.assertEqual(log.read_bytes(), saved)
+
+    def test_every_turn_is_recent_or_searchable(self):
+        for language in ("", "en"):
+            with self.subTest(language=language), tempfile.TemporaryDirectory() as folder:
+                module = load(language, "13.2_infinite_chats.md")
+                chat = module.Conversation(Path(folder) / "log.jsonl", recent=3)
+                chat.extend([("user", "first"), ("assistant", "the port is 8443"), ("user", "x"), ("assistant", "y")])
+                self.assertIn("8443", str(chat.request("the port is what")["messages"]))
+
     def test_cost_table_matches_the_code(self):
         for language in ("", "en"):
             module = load(language, "13.2_infinite_chats.md")
@@ -113,6 +152,22 @@ class DocumentAnswerTests(unittest.TestCase):
                 clipped = module.clip("\n".join(map(str, range(100))), max_lines=9).splitlines()
                 self.assertEqual((clipped[0], clipped[-1], len(clipped)), ("0", "99", 10))
                 self.assertIn("91", clipped[6])
+                self.assertLess(len(module.clip("x" * 1_000_000, max_width=100)), 200)
+
+    def test_questions_without_evidence_are_not_submitted_or_scored(self):
+        for language in ("", "en"):
+            with self.subTest(language=language):
+                module = load(language, "13.3_context_engineering.md")
+                retriever, client = module.Retriever(module.DOCS), client_replying("unused")
+                module.submit_batch(client, retriever, ["qqqq", module.DOCS[0].title])
+                requests = client.messages.batches.create.call_args.kwargs["requests"]
+                self.assertEqual([item["custom_id"] for item in requests], ["q-1"])
+                with self.assertRaises(ValueError):
+                    module.submit_batch(client, retriever, ["qqqq"])
+                with self.assertRaises(ValueError):
+                    module.recall_at_k(retriever, [])
+                with self.assertRaises(RuntimeError):
+                    module.answer(client_replying(""), retriever, module.DOCS[0].title)
 
 
 if __name__ == "__main__":
