@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">MCP 的组件与连接方式</title>
+<desc id="d">用户向宿主应用提问并确认操作，宿主应用把工具定义和结果交给 Claude 模型，模型返回工具调用。宿主应用包含宿主程序和三个 MCP Client，宿主程序管理 Client、检查权限并请用户确认。每个 Client 只连接一个 Server：Client 1 和 Client 2 通过 stdio 连接本机的 Filesystem 和 SQLite，Client 3 通过 Streamable HTTP 连接远程的 Slack。模型不属于宿主应用。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="440" fill="#FFFFFF"/>
+<rect x="42" y="8" width="160" height="42" rx="21" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="122" y="33.9" font-weight="600" text-anchor="middle">用户</text>
+<rect x="518" y="8" width="160" height="42" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="598" y="33.9" font-weight="600" text-anchor="middle">Claude 模型</text>
+<rect x="8" y="98" width="704" height="176" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="360" y="122" font-size="13" text-anchor="middle" fill="#525252">宿主应用（Host）</text>
+<rect x="42" y="134" width="636" height="52" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="360" y="154.9" font-weight="600" text-anchor="middle">宿主程序</text>
+<text x="360" y="174.9" font-size="13" text-anchor="middle">管理 Client、检查权限、请用户确认</text>
+<path d="M122 50L122 134" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="134" y="78" font-size="13" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">提问、确认操作</text>
+<path d="M584 134L584 50" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M612 50L612 134" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="572" y="78" font-size="13" text-anchor="end" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">工具定义、结果</text>
+<text x="624" y="78" font-size="13" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">工具调用</text>
+<rect x="8" y="338" width="464" height="94" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="24" y="422" font-size="13" fill="#525252">本机</text>
+<rect x="484" y="338" width="228" height="94" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="500" y="422" font-size="13" fill="#525252">远程</text>
+<path d="M122 186L122 214" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect x="42" y="214" width="160" height="42" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="122" y="239.9" text-anchor="middle">MCP Client 1</text>
+<path d="M122 256L122 354" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="122" y="310" font-size="13" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">stdio</text>
+<rect x="42" y="354" width="160" height="42" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="122" y="379.9" font-weight="600" text-anchor="middle">Filesystem Server</text>
+<path d="M360 186L360 214" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect x="280" y="214" width="160" height="42" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="239.9" text-anchor="middle">MCP Client 2</text>
+<path d="M360 256L360 354" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="360" y="310" font-size="13" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">stdio</text>
+<rect x="280" y="354" width="160" height="42" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="379.9" font-weight="600" text-anchor="middle">SQLite Server</text>
+<path d="M598 186L598 214" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect x="518" y="214" width="160" height="42" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="598" y="239.9" text-anchor="middle">MCP Client 3</text>
+<path d="M598 256L598 354" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="598" y="310" font-size="13" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Streamable HTTP</text>
+<rect x="518" y="354" width="160" height="42" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="598" y="379.9" font-weight="600" text-anchor="middle">Slack Server</text>
+</svg>

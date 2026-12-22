@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 252" width="720" height="252" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">Without a common protocol, every application needs its own integration with every system</title>
+<desc id="d">Three AI applications, Claude Desktop, Claude Code, and Zed, are on the left. Three external systems, Slack, GitHub, and Postgres, are on the right. Each application needs custom code for each system, which makes three times three, or nine, connections.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="252" fill="#FFFFFF"/>
+<text x="91" y="20" font-size="13" text-anchor="middle" fill="#525252">AI applications</text>
+<text x="360" y="20" font-size="13" text-anchor="middle" fill="#525252">Custom code</text>
+<text x="637" y="20" font-size="13" text-anchor="middle" fill="#525252">External systems</text>
+<path d="M166 49L562 49" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M166 58L562 117" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M166 67L562 185" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M166 117L562 58" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M166 126L562 126" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M166 135L562 194" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M166 185L562 67" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M166 194L562 135" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M166 203L562 203" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="16" y="36" width="150" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="91" y="62.9" font-weight="600" text-anchor="middle">Claude Desktop</text>
+<rect x="16" y="104" width="150" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="91" y="130.9" font-weight="600" text-anchor="middle">Claude Code</text>
+<rect x="16" y="172" width="150" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="91" y="198.9" font-weight="600" text-anchor="middle">Zed</text>
+<rect x="562" y="36" width="150" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="637" y="62.9" font-weight="600" text-anchor="middle">Slack</text>
+<rect x="562" y="104" width="150" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="637" y="130.9" font-weight="600" text-anchor="middle">GitHub</text>
+<rect x="562" y="172" width="150" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="637" y="198.9" font-weight="600" text-anchor="middle">Postgres</text>
+<text x="360" y="242" font-weight="600" text-anchor="middle">3 applications × 3 systems = 9 integrations</text>
+</svg>
