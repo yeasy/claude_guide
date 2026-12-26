@@ -185,6 +185,34 @@ class GoldenPathTests(unittest.TestCase):
         self.assertEqual(replay[2]["content"][0]["tool_use_id"], "toolu_weather_1")
         self.assertEqual(replay[2]["content"][0]["content"], "Paris: 21 C")
 
+    def test_tool_parameter_types_are_enforced_before_execution(self):
+        module = load("tool_use_loop")
+        calls = []
+
+        def subtotal(nights: int, breakfast: bool = False):
+            calls.append((nights, breakfast))
+            return nights * (120 if breakfast else 100)
+
+        schema = module._tool_schema("subtotal", subtotal)["input_schema"]
+        self.assertEqual(schema["properties"], {"nights": {"type": "integer"}, "breakfast": {"type": "boolean"}})
+        self.assertEqual(schema["required"], ["nights"])
+
+        def run(**inputs):
+            call = {"id": "a", "name": "subtotal", "input": inputs}
+            return module._run_tool(call, {"subtotal": subtotal})
+
+        for inputs in ({"nights": "2"}, {"nights": True}, {"nights": 2, "breakfast": 1}, {}):
+            self.assertTrue(run(**inputs)["is_error"])
+        self.assertEqual(run(nights=2)["content"], "200")
+        self.assertEqual(run(nights=2, breakfast=True)["content"], "240")
+        self.assertEqual(calls, [(2, False), (2, True)])
+
+        def complex_input(data: list):
+            pass
+
+        with self.assertRaises(TypeError):
+            module._tool_schema("complex", complex_input)
+
     def test_tool_failures_are_reported_to_claude(self):
         calls = [
             ToolUseBlock(type="tool_use", id=f"toolu_{i}", name=name, input={"city": "Paris"}, caller=None)

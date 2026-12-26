@@ -339,6 +339,12 @@ class BusinessCaseTests(BookSnippetTests):
                 self.assertEqual(len(check({**sample, "total_assets": sample["total_assets"] * 10})), 2)
                 self.assertEqual(len(check({**sample, "total_equity": None})), 1)
                 self.assertEqual(len(check({**sample, "total_equity": 0})), 1)
+                changed = {**sample, "total_assets": sample["total_assets"] + 1}
+                scale = 1000 if edition else 10000
+                self.assertEqual(len(check(changed)), 2)
+                self.assertEqual(len(check(changed, tolerance=scale - 1)), 2)
+                self.assertEqual(check(changed, tolerance=scale), [])
+                self.assertTrue(check({**sample, "unit": None}))
 
     def test_code_review_never_reports_an_unfinished_run_as_clean(self):
         def finished(code=0, **fields):

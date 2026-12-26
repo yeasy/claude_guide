@@ -1,5 +1,6 @@
 """Run the contract review program in chapter 8.6 (both editions) without calling the API."""
 
+import asyncio
 import contextlib
 import io
 import re
@@ -39,6 +40,7 @@ def fake_query(replies, calls):
     async def query(*, prompt, options):
         reply = replies[min(len(calls), len(replies) - 1)]
         calls.append(prompt)
+        await asyncio.sleep(0)  # Let concurrent workers reach the same cache miss.
         if reply is not None:
             yield reply
             if reply.is_error:
@@ -124,6 +126,7 @@ class ContractReviewTests(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue(report["needs_lawyer"])
                 self.assertAlmostEqual(report["cost_usd"], 0.2)
                 self.assertIn("invented", calls[1])
+                self.assertTrue(all(prompt.endswith(contract.read_text(encoding="utf-8")) for prompt in calls))
 
                 module, calls = self.load(language, risks("invented"))
                 with self.assertRaises(module.RunFailed):
@@ -150,16 +153,78 @@ class ContractReviewTests(unittest.IsolatedAsyncioTestCase):
     async def test_identical_contracts_and_empty_folders(self):
         for language in LANGUAGES:
             with self.subTest(language=language), tempfile.TemporaryDirectory() as folder:
-                module, calls = self.load(language, risks("same clause"))
+                module, calls = self.load(language, risks("same clause", level="high"), risks("same clause"))
                 with contextlib.redirect_stderr(io.StringIO()) as errors:
                     self.assertEqual(await module.main(Path(folder)), 1)
                 self.assertTrue(errors.getvalue())
                 paths = [Path(folder) / f"{name}.md" for name in "ab"]
                 for path in paths:
                     path.write_text("same clause", encoding="utf-8")
-                reports, _ = await module.review_all(paths, Path(folder) / "cache", limit=1)
-                self.assertEqual([item["contract"] for item in reports], ["a.md", "b.md"])
-                self.assertEqual(len(calls), 1)
+                for run in (1, 2):
+                    reports, errors = await module.review_all(paths, Path(folder) / "cache")
+                    self.assertFalse(errors)
+                    self.assertEqual([item["contract"] for item in reports], ["a.md", "b.md"])
+                    self.assertEqual(len(calls), 1)
+                    self.assertTrue(all(item["needs_lawyer"] for item in reports))
+                    self.assertAlmostEqual(sum(r["cost_usd"] for r in reports), 0.1 if run == 1 else 0.0)
+                    self.assertEqual([r["cached"] for r in reports], [run == 2, run == 2])
+
+    async def test_queued_contracts_use_the_same_text_for_review_quotes_and_cache(self):
+        for language in LANGUAGES:
+            with self.subTest(language=language), tempfile.TemporaryDirectory() as folder:
+                paths = [Path(folder) / name for name in ("0.md", "a.md", "b.md")]
+                for path, text in zip(paths, ("first", "fee doubles", "fee doubles")):
+                    path.write_text(text, encoding="utf-8")
+                cache = Path(folder) / "cache"
+                module = load_chapter(language)
+                calls = []
+
+                async def query(*, prompt, options):
+                    calls.append((prompt, options.tools))
+                    if len(calls) == 1:
+                        paths[1].write_text("fee fixed", encoding="utf-8")
+                        yield risks("first")
+                    else:
+                        # A file-reading agent sees the edit when its turn arrives.
+                        text = paths[1].read_text(encoding="utf-8") if options.tools else prompt
+                        if "fee doubles" in text:
+                            yield risks("fee doubles", level="high")
+                        else:
+                            yield risks("fee fixed")
+
+                module.query = query
+                reports, failures = await module.review_all(paths, cache, limit=1)
+                self.assertEqual(failures, {})
+                self.assertEqual([r["needs_lawyer"] for r in reports], [False, True, True])
+                self.assertEqual([r["cost_usd"] for r in reports], [0.1, 0.1, 0.0])
+                self.assertIn("fee doubles", calls[1][0])
+                self.assertEqual(calls[1][1], [])
+
+                reports, failures = await module.review_all(paths, cache, limit=1)
+                self.assertEqual((failures, len(calls)), ({}, 3))
+                self.assertEqual([r["needs_lawyer"] for r in reports], [False, False, True])
+                self.assertEqual([r["cached"] for r in reports], [True, False, True])
+                self.assertEqual([r["cost_usd"] for r in reports], [0.0, 0.1, 0.0])
+
+    async def test_failed_review_keeps_all_draft_costs_once(self):
+        for language in LANGUAGES:
+            for final in (risks("invented"), api_error(400)):
+                with self.subTest(language=language, final=final), tempfile.TemporaryDirectory() as folder:
+                    paths = [Path(folder) / f"{name}.md" for name in "ab"]
+                    for path in paths:
+                        path.write_text("same clause", encoding="utf-8")
+                    replies = [risks("invented"), risks("invented"), final]
+                    module, calls = self.load(language, *replies)
+                    with self.assertRaises(module.RunFailed) as caught:
+                        await module.review_contract(paths[0])
+                    self.assertAlmostEqual(caught.exception.cost_usd, 0.3)
+
+                    module, calls = self.load(language, *replies)
+                    reports, errors = await module.review_all(paths, Path(folder) / "cache")
+                    self.assertEqual((reports, len(calls)), ([], 3))
+                    self.assertEqual(set(errors), {"a.md", "b.md"})
+                    self.assertEqual(errors["a.md"]["reason"], errors["b.md"]["reason"])
+                    self.assertAlmostEqual(sum(e["cost_usd"] for e in errors.values()), 0.3)
 
     async def test_path_guard_denies_paths_outside_the_folder(self):
         for language in LANGUAGES:
@@ -168,7 +233,11 @@ class ContractReviewTests(unittest.IsolatedAsyncioTestCase):
                 root.mkdir()
                 (Path(parent) / "secret").write_text("x")
                 (root / "link").symlink_to(Path(parent) / "secret")
-                guard = load_chapter(language).path_guard(root)
+                module, calls = self.load(language)
+                with self.assertRaises(ValueError):
+                    await module.review_all([root / "link"], root / "cache")
+                self.assertEqual(calls, [])
+                guard = module.path_guard(root)
                 for raw, allowed in (("a.md", True), (str(root / "a.md"), True), ("../secret", False),
                                      ("link", False), ("/etc/hosts", False), ("", False)):
                     decision = await guard({"tool_input": {"file_path": raw}, "cwd": str(root)}, None, None)

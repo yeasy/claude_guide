@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from inspect import Parameter, signature
-from typing import Any
+from typing import Any, get_type_hints
 
 
 MODEL = "claude-sonnet-5-6"
@@ -35,15 +35,28 @@ def _plain_block(block: Any) -> dict[str, Any]:
     return result
 
 
+SCHEMA_TYPES = {str: "string", int: "integer", bool: "boolean"}
+
+
+def _parameter_types(tool: Callable[..., Any]) -> dict[str, type]:
+    hints = get_type_hints(tool)
+    types = {}
+    for name, parameter in signature(tool).parameters.items():
+        if parameter.kind not in {Parameter.POSITIONAL_OR_KEYWORD, Parameter.KEYWORD_ONLY}:
+            raise TypeError(f"{name} must accept a keyword argument")
+        expected = hints.get(name, str)
+        if expected not in SCHEMA_TYPES:
+            raise TypeError(f"Unsupported parameter type for {name}: {expected}")
+        if parameter.default is not Parameter.empty and type(parameter.default) is not expected:
+            raise TypeError(f"Invalid default for {name}")
+        types[name] = expected
+    return types
+
+
 def _tool_schema(name: str, tool: Callable[..., Any]) -> dict[str, Any]:
     parameters = signature(tool).parameters
-    properties = {parameter: {"type": "string"} for parameter in parameters}
-    required = [
-        parameter
-        for parameter, details in parameters.items()
-        if details.default is Parameter.empty
-        and details.kind in {Parameter.POSITIONAL_ONLY, Parameter.POSITIONAL_OR_KEYWORD, Parameter.KEYWORD_ONLY}
-    ]
+    properties = {key: {"type": SCHEMA_TYPES[t]} for key, t in _parameter_types(tool).items()}
+    required = [key for key, param in parameters.items() if param.default is Parameter.empty]
     return {
         "name": name,
         "description": (tool.__doc__ or f"Execute the local {name} tool.").strip(),
@@ -63,7 +76,13 @@ def _run_tool(call: Mapping[str, Any], tools: Mapping[str, Callable[..., Any]]) 
     if name not in tools:
         return {**result, "content": f"Unknown tool: {name}", "is_error": True}
     try:
-        return {**result, "content": str(tools[name](**dict(call.get("input", {}))))}
+        tool = tools[name]
+        arguments = signature(tool).bind(**call.get("input", {}))
+        types = _parameter_types(tool)
+        for key, value in arguments.arguments.items():
+            if type(value) is not types[key]:  # In Python, bool is a subclass of int.
+                raise TypeError(f"{key} must be a {SCHEMA_TYPES[types[key]]}")
+        return {**result, "content": str(tool(**arguments.arguments))}
     except Exception as error:  # Redact secrets and internal details here in production.
         return {**result, "content": f"{type(error).__name__}: {error}", "is_error": True}
 

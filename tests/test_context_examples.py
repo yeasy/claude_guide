@@ -124,6 +124,18 @@ class DocumentAnswerTests(unittest.TestCase):
             printed = "\n".join(str(call.args[0]) for call in output.call_args_list)
             self.assertIn(f"```text\n{printed}\n```", path.read_text(encoding="utf-8"))
 
+    def test_retrieval_uses_cosine_similarity_even_for_raw_embeddings(self):
+        for language in ("", "en"):
+            with self.subTest(language=language):
+                module = load(language, "13.3_context_engineering.md")
+                a, b = (module.Document(name, name, "text") for name in "AB")
+                vectors = {"A\ntext": [1, 0], "B\ntext": [2, 20], "q": [1, 0]}
+                retriever = module.Retriever([a, b], embed=vectors.__getitem__)
+                self.assertEqual(retriever.search("q"), [a])
+                self.assertEqual(module.similarity([1, 0], [0, 0]), 0)
+                with self.assertRaises(ValueError):
+                    module.similarity([1], [1, 2])
+
     def test_answer_cites_sources_and_skips_the_call_without_evidence(self):
         for language in ("", "en"):
             with self.subTest(language=language):
