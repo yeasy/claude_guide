@@ -319,7 +319,8 @@ class BusinessCaseTests(BookSnippetTests):
                 self.assertEqual(ns["on_user_confirmed"](owner, token), {"ok": True})
                 backend.assert_called_once_with("refund_order", user_id="U1", idempotency_key=token,
                                                 order_id="O9", amount=5)
-                self.assertIn("error", ns["on_user_confirmed"](owner, token))
+                self.assertEqual(ns["on_user_confirmed"](owner, token), {"ok": True})
+                backend.assert_called_once()
 
                 ns["call_tool"](owner, "refund_order", {"order_id": "O9", "amount": 5})
                 with mock.patch("time.time", return_value=4e9):
@@ -327,6 +328,63 @@ class BusinessCaseTests(BookSnippetTests):
                 for name, extra in (("get_latest_order", {"user_id": "U2"}), ("drop_table", {}),
                                     ("refund_order", {"order_id": "O9"})):
                     self.assertIn("error", ns["call_tool"](owner, name, extra))
+                backend.assert_called_once()
+
+    def test_handoff_revokes_only_the_current_conversations_pending_actions(self):
+        for edition in EDITIONS:
+            with self.subTest(edition=edition or "zh"):
+                backend, dialog = mock.Mock(return_value={"ok": True}), mock.Mock()
+                ns = load(edition, "09_practical/9.1_customer_service.md", "call_tool",
+                          backend=backend, show_confirm_dialog=dialog)
+                first, other = {"user_id": "U1"}, {"user_id": "U1"}
+                for session, order in ((first, "O1"), (other, "O2")):
+                    ns["call_tool"](session, "refund_order", {"order_id": order, "amount": 5})
+                cancelled, active = [call.args[1] for call in dialog.call_args_list]
+                ns["call_tool"](first, "transfer_to_human", {"reason": "requested"})
+                self.assertIn("error", ns["on_user_confirmed"](first, cancelled))
+                backend.assert_called_once_with("transfer_to_human", user_id="U1", reason="requested",
+                                                cancelled=[("refund_order", {"order_id": "O1", "amount": 5})])
+                self.assertEqual(ns["on_user_confirmed"](other, active), {"ok": True})
+                self.assertEqual(backend.call_count, 2)
+
+    def test_timed_out_confirmation_does_not_repeat_the_refund(self):
+        for edition in EDITIONS:
+            with self.subTest(edition=edition or "zh"):
+                backend, dialog = mock.Mock(side_effect=TimeoutError), mock.Mock()
+                ns = load(edition, "09_practical/9.1_customer_service.md", "call_tool",
+                          backend=backend, show_confirm_dialog=dialog)
+                session = {"user_id": "U1"}
+                args = {"order_id": "O9", "amount": 5}
+                for _ in range(2):
+                    ns["call_tool"](session, "refund_order", args)
+                token, second = [call.args[1] for call in dialog.call_args_list]
+                for _ in range(2):
+                    self.assertEqual(ns["on_user_confirmed"](session, token)["status"], "unknown")
+                self.assertIn("error", ns["call_tool"](session, "refund_order", args))
+                self.assertIn("error", ns["on_user_confirmed"](session, second))
+                self.assertEqual(dialog.call_count, 2)
+                backend.assert_called_once()
+                backend.side_effect = None
+                ns["call_tool"](session, "transfer_to_human", {"reason": "check refund"})
+                self.assertEqual(backend.call_args.args[0], "transfer_to_human")
+                self.assertEqual(ns["on_user_confirmed"](session, token)["status"], "unknown")
+
+    def test_handoff_timeout_keeps_automation_paused_and_context_available(self):
+        for edition in EDITIONS:
+            with self.subTest(edition=edition or "zh"):
+                backend, dialog = mock.Mock(side_effect=TimeoutError), mock.Mock()
+                ns = load(edition, "09_practical/9.1_customer_service.md", "call_tool",
+                          backend=backend, show_confirm_dialog=dialog)
+                session = {"user_id": "U1"}
+                args = {"order_id": "O9", "amount": 5}
+                ns["call_tool"](session, "refund_order", args)
+                token = dialog.call_args.args[1]
+                result = ns["call_tool"](session, "transfer_to_human", {"reason": "requested"})
+                self.assertEqual(result, {"status": "handoff_unknown"})
+                self.assertEqual(session["handoff"], {"reason": "requested", "cancelled": [("refund_order", args)]})
+                self.assertIn("error", ns["on_user_confirmed"](session, token))
+                self.assertIn("error", ns["call_tool"](session, "refund_order", args))
+                dialog.assert_called_once()
                 backend.assert_called_once()
 
     def test_balance_sheet_sample_is_consistent_and_errors_are_found(self):

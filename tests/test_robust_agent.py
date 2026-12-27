@@ -169,6 +169,23 @@ class ContractReviewTests(unittest.IsolatedAsyncioTestCase):
                     self.assertAlmostEqual(sum(r["cost_usd"] for r in reports), 0.1 if run == 1 else 0.0)
                     self.assertEqual([r["cached"] for r in reports], [run == 2, run == 2])
 
+    async def test_blank_contracts_never_reach_the_cache_or_model(self):
+        for language in LANGUAGES:
+            with self.subTest(language=language), tempfile.TemporaryDirectory() as folder:
+                module, calls = self.load(language, risks())
+                blank, valid = [Path(folder) / name for name in ("empty.md", "valid.md")]
+                blank.write_text(" \t\n", encoding="utf-8")
+                valid.write_text("valid contract", encoding="utf-8")
+                with patch.object(module, "cache_file", wraps=module.cache_file) as lookup:
+                    reports, failures = await module.review_all([blank, valid], Path(folder) / "cache")
+                    self.assertEqual([r["contract"] for r in reports], [valid.name])
+                    self.assertEqual(failures, {blank.name: {"reason": "empty_contract", "cost_usd": 0.0}})
+                    lookup.assert_called_once_with("valid contract", Path(folder) / "cache")
+                for source in (None, ""):
+                    with self.assertRaisesRegex(module.RunFailed, "empty_contract"):
+                        await module.review_contract(blank, source=source)
+                self.assertEqual(len(calls), 1)
+
     async def test_queued_contracts_use_the_same_text_for_review_quotes_and_cache(self):
         for language in LANGUAGES:
             with self.subTest(language=language), tempfile.TemporaryDirectory() as folder:
