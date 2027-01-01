@@ -6,7 +6,7 @@
 
 [全书目录（GitHub）](https://github.com/yeasy/claude_guide/blob/main/SUMMARY.md) · [正式 PDF（发布页）](https://github.com/yeasy/claude_guide/releases/latest)
 
-<img src="_images/claude_tech_guide_cover.png" width="210" alt="Claude 技术指南封面">
+<img src="cover.png" width="210" alt="Claude 技术指南封面">
 
 ## 关于本书
 
